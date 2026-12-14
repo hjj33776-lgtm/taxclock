@@ -6,6 +6,7 @@
 - 의존성 0 (프레임워크·CDN·외부 API·폰트 파일 없음)
 - 입력값은 브라우저 밖으로 나가지 않음 (서버·쿠키·localStorage 저장 없음)
 - 모바일 320px까지 대응, 인쇄/PDF 스타일 포함
+- **초보자 안내 내장**: 입력칸마다 `어디서 확인하나요?`(`details.where`, 6곳)와 액션 카드의 `근거 및 따라하기`(app.js `STEPS`, 아이템별 3~5단계)로 "어디서 보고 어디를 누르는지"를 순서대로 설명합니다. 안내 링크는 홈택스·정부24·고향사랑e음으로만 나가고(리소스 의존 아님), 값은 여전히 서버로 보내지 않습니다.
 
 ## 파일 구조
 
@@ -72,9 +73,17 @@ python3 -m http.server 8791
 python3 work/venture/test_mvp.py        # 렌더·스크린샷·상호작용
 python3 work/venture/test_scenarios.py  # 6개 시나리오 수치 검증(NaN/한도 초과)
 python3 work/venture/test_print.py      # 인쇄 PDF·320px 오버플로 확인
+python3 work/venture/taxclock_static_check.py  # 현재 도메인 기준 구조·안내·SEO 정적 검증
 ```
 
 테스트 결과: 콘솔 에러 0, 시나리오 전부 NaN 없음, 320px 가로 오버플로 0.
+
+## 검색엔진 등록 상태 (2026-12-14)
+
+- Google Search Console `https://tax.pickteller.com/` URL 접두어 속성 인증 완료 (저장소 루트 `google0a0da08af174e792.html`)
+- `https://tax.pickteller.com/sitemap.xml` 제출 완료 (상태: 성공, 발견된 페이지 2)
+- 두 URL(`/`, `/en/`) 색인 생성 요청 완료
+- 같은 계정의 `sc-domain:pickteller.com` 도메인 속성은 DNS TXT 미인증 상태로 남아 있습니다.
 
 ## 면책
 
