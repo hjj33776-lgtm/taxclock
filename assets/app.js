@@ -117,6 +117,7 @@
 
   function rentCredit(s) {
     if (s.housing !== 'rent' || !s.noHome) return 0;
+    if (s.homeOk === false) return 0;                 // 85㎡ 초과이면서 기준시가 4억 초과면 대상 아님
     if (s.gross > RULES.rent.grossCap) return 0;
     var rate = s.gross <= RULES.rent.threshold ? RULES.rent.rateLow : RULES.rent.rateHigh;
     return Math.min(s.rent, RULES.rent.cap) * rate;
@@ -389,6 +390,7 @@
       housing: document.getElementById('housing').value,
       rent: num('rent'),
       noHome: document.getElementById('noHome').checked,
+      homeOk: document.getElementById('homeOk') ? document.getElementById('homeOk').checked : true,
       cardCredit: num('cardCredit'),
       cardDebit: num('cardDebit'),
       cardMarket: num('cardMarket'),
@@ -506,7 +508,12 @@
       } else {
         items.push({
           key: 'pension', amount: pensionSaving, deposit: deposit, short: L ? '연금저축·IRP' : 'Pension / IRP',
-          title: L ? '연금저축·IRP에 ' + fmt(deposit) + '원 더 넣기' : 'Put ' + fmt(deposit) + ' KRW more into a pension / IRP',
+          title: L
+            ? (effDeposit < deposit
+              ? '연금저축·IRP에 ' + fmt(effDeposit) + '원 더 넣으면 한도 도달 (제도상 한도 ' + fmt(deposit) + '원)'
+              : '연금저축·IRP에 ' + fmt(deposit) + '원 더 넣기')
+            : 'Put ' + fmt(effDeposit) + ' KRW more into a pension / IRP'
+              + (effDeposit < deposit ? ' to reach the cap (' + fmt(deposit) + ' KRW is the legal room)' : ''),
           desc: (L
             ? '올해 납입 <b>' + fmt(base.pension.total) + '원</b>, 900만원 한도 중 <b>' + fmt(roomPension) + '원</b>이 남았습니다. 적용 공제율 <b>' + pct(pensionRateWithLocal) + '%</b>(지방소득세 포함). 12월 31일 입금분까지 2026년 귀속에 반영됩니다.'
             : 'Paid so far <b>' + fmt(base.pension.total) + ' KRW</b>; <b>' + fmt(roomPension) + ' KRW</b> of the 9,000,000 limit is left. Credit rate <b>' + pct(pensionRateWithLocal) + '%</b> incl. local tax. Deposits by Dec 31 count for 2026.') + pensionCapNote,
@@ -549,11 +556,16 @@
         ]
       });
     } else {
+      var atThreshold = card.gap === 0 && card.deduction === 0;
       items.push({
         key: 'card', amount: 0, short: L ? '카드 공제' : 'Card deduction',
-        title: L ? '카드 문턱은 이미 넘었습니다 — 결제 수단만 점검' : 'Card threshold already reached — check payment methods',
+        title: atThreshold
+          ? (L ? '카드 사용액이 문턱(25%)에 겨우 닿았습니다 — 초과분이 없어 공제는 0원' : 'Card spend only reaches the 25% threshold — no excess, so no deduction')
+          : (L ? '카드 문턱은 이미 넘었습니다 — 결제 수단만 점검' : 'Card threshold already reached — check payment methods'),
         desc: L
-          ? '공제 예상액 <b>' + fmt(card.deduction) + '원</b> (기본한도 ' + fmt(card.baseLimit) + '원). 남은 결제는 체크카드·현금영수증(30%), 전통시장·대중교통(40%)으로 쓰는 편이 유리합니다.'
+          ? (atThreshold
+            ? '총급여의 25%(<b>' + fmt(card.threshold) + '원</b>)를 넘는 금액부터 공제되므로, 딱 25%면 공제액이 0원입니다. 남은 결제는 체크카드·현금영수증(30%)이나 전통시장·대중교통(40%)으로 쓰세요.'
+            : '공제 예상액 <b>' + fmt(card.deduction) + '원</b> (기본한도 ' + fmt(card.baseLimit) + '원). 남은 결제는 체크카드·현금영수증(30%), 전통시장·대중교통(40%)으로 쓰는 편이 유리합니다.')
           : 'Estimated deduction <b>' + fmt(card.deduction) + ' KRW</b> (base limit ' + fmt(card.baseLimit) + ' KRW).',
         why: L ? '조세특례제한법 제126조의2.' : 'Special Tax Treatment Control Act §126-2.',
         tags: [{ text: L ? '완료' : 'Done', tone: 'gold' }]
