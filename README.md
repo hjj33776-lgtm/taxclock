@@ -31,16 +31,16 @@ sitemap.xml
 
 ### B. GitHub Pages (현재 배포 방식)
 - 저장소: `hjj33776-lgtm/taxclock` (public)
-- 주소: `https://hjj33776-lgtm.github.io/taxclock/` · 영어 `https://hjj33776-lgtm.github.io/taxclock/en/`
+- 주소: `https://tax.pickteller.com/` · 영어 `https://tax.pickteller.com/en/` (커스텀 도메인, 저장소 루트 `CNAME` 파일)
 - 설정: Settings → Pages → Source `Deploy from a branch` → `main` / `(root)`
 - 이 폴더가 그대로 저장소 루트가 됩니다. `.nojekyll` 포함(빌드 없이 정적 파일 그대로 서빙).
 - 모든 자산 참조가 상대 경로(`assets/…`, `../assets/…`)라 하위 경로 배포에서도 동작합니다.
-- 참고: 프로젝트 페이지라 `robots.txt`·`sitemap.xml`의 실제 위치는 `/taxclock/` 하위입니다. 도메인 루트(`hjj33776-lgtm.github.io/robots.txt`)에는 올라가지 않으므로, 루트 기준 크롤러 규칙이 필요해지면 커스텀 도메인이나 사용자 페이지(`hjj33776-lgtm.github.io` 저장소)로 옮겨야 합니다. 검색엔진 등록은 Search Console에 `sitemap.xml` 전체 URL을 직접 제출하는 방식으로 하세요.
+- 커스텀 도메인(`tax.pickteller.com`)을 쓰므로 `robots.txt`·`sitemap.xml`이 도메인 루트(`/robots.txt`, `/sitemap.xml`)에서 바로 서빙됩니다. DNS는 카페24에서 `tax` 서브도메인 CNAME → `hjj33776-lgtm.github.io`로 연결되어 있습니다. 검색엔진 등록은 Search Console에 `https://tax.pickteller.com/sitemap.xml`을 제출하세요.
 
 ### C. Cloudflare Pages / Netlify
 `mvp/` 폴더를 드래그&드롭. 빌드 명령 없음, 출력 디렉터리 루트.
 
-도메인이 바뀌면 `sitemap.xml`·`robots.txt` 안의 URL과 `index.html`·`en/index.html`의 `canonical`·`og:url`을 함께 바꿉니다. (현재 값은 `https://hjj33776-lgtm.github.io/taxclock/` 로 치환 완료)
+도메인이 바뀌면 `sitemap.xml`·`robots.txt` 안의 URL과 `index.html`·`en/index.html`의 `canonical`·`og:url`을 함께 바꿉니다. (현재 값은 `https://tax.pickteller.com/` 로 치환 완료)
 
 ## 요율·한도 갱신 (매년/수시)
 

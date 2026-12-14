@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://hjj33776-lgtm.github.io/taxclock/</loc>
+    <loc>https://tax.pickteller.com/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://hjj33776-lgtm.github.io/taxclock/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hjj33776-lgtm.github.io/taxclock/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tax.pickteller.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tax.pickteller.com/en/"/>
   </url>
   <url>
-    <loc>https://hjj33776-lgtm.github.io/taxclock/en/</loc>
+    <loc>https://tax.pickteller.com/en/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://hjj33776-lgtm.github.io/taxclock/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hjj33776-lgtm.github.io/taxclock/en/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://tax.pickteller.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tax.pickteller.com/en/"/>
   </url>
 </urlset>
