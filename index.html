@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="환급시계">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B14'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23F2C879' stroke-width='4'/%3E%3Cpath d='M32 20v13l9 6' fill='none' stroke='%23F2C879' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261214e">
+<link rel="stylesheet" href="assets/styles.css?v=20261215a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -142,7 +142,7 @@
           </button>
         </div>
         <div class="qf-pw" id="pdfPwBox">
-          <input type="password" id="pdfPwInput" placeholder="PDF 비밀번호 (생년월일 6자리 예: 920217)" autocomplete="off">
+          <input type="password" id="pdfPwInput" aria-label="홈택스 PDF 비밀번호" placeholder="PDF 비밀번호 (생년월일 6자리 예: 920217)" autocomplete="off">
           <button type="button" id="pdfPwBtn">잠금 해제</button>
         </div>
         <div class="qf-status" id="qfStatus" role="status" aria-live="polite"></div>
@@ -442,7 +442,7 @@
   <div class="wrap foot-inner">
     <div>
       <p class="foot-brand">환급시계 <span>TAXCLOCK</span></p>
-      <p class="foot-desc">12월 31일이 지나면 사라지는 돈을 계산합니다. 2026년 귀속 근로소득자 기준 · 운영: <a href="https://pickteller.com" target="_blank" rel="noopener">Pickteller</a> · 문의: <a href="mailto:hjj33776@gmail.com">hjj33776@gmail.com</a></p>
+      <p class="foot-desc">12월 31일이 지나면 사라지는 돈을 계산합니다. 2026년 귀속 근로소득자 기준 · 운영: <a href="https://pickteller.com" target="_blank" rel="noopener">Pickteller</a> · <a href="#" class="js-contact" rel="nofollow">오류·문의</a></p>
     </div>
     <nav class="foot-nav">
       <a href="#calculator">계산기</a>
@@ -456,13 +456,17 @@
 
 <noscript><div class="noscript">이 계산기는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</div></noscript>
 <script src="assets/vendor/pdf.min.js"></script>
-<script src="assets/app.js?v=20261214e"></script>
+<script src="assets/app.js?v=20261215a"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('sw.js').catch(function(){});
   });
 }
+// 운영자 연락처는 주소 자동 수집을 피하려고 화면에서 채운다(HTML 원문에는 주소를 두지 않음)
+document.querySelectorAll('.js-contact').forEach(function (a) {
+  a.href = 'mailto:' + 'hjj33776' + '@' + 'gmail' + '.com';
+});
 </script>
 </body>
 </html>

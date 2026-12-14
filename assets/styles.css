@@ -98,7 +98,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold) 10%,#FFE6B
 /* calculator */
 .calc{padding:46px 0 20px}
 .calc-grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);gap:22px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;min-width:0}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
 .panel-head h2{font-size:19px}
 .panel-tools{display:flex;gap:8px}
@@ -377,6 +377,12 @@ details p b{color:var(--text)}
 .qf-pw button{padding:7px 12px;border-radius:8px;border:1px solid var(--gold);background:var(--gold-soft);color:var(--gold);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
 @media (max-width:600px){
   .qf-grid{grid-template-columns:1fr;gap:10px}
+}
+/* 작은 화면(360px·320px): 패널이 화면 폭을 넘지 않게 하고, 1초 채우기 버튼 글자는 줄바꿈한다 */
+@media (max-width:640px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .qf-btn,label.qf-btn,button.qf-btn{flex-wrap:wrap!important}
+  .qf-text strong,.qf-text small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 }
 .sample-badge{
   display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;

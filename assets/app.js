@@ -103,9 +103,10 @@
     var baseDeduction = creditLeft * RULES.card.credit + debitLeft * RULES.card.debit;
     var extraDeduction = marketLeft * RULES.card.market + cultureLeft * cultureRate;
 
-    var baseLimit = RULES.card.baseLimit(g) + Math.min(s.children, 2) * RULES.card.childBonus(g);
+    var baseLimit = RULES.card.baseLimit(g) + Math.min(s.children, 3) * RULES.card.childBonus(g);
     var extraLimit = RULES.card.extraLimit(g);
-    var deduction = Math.min(baseDeduction + extraDeduction, baseLimit + Math.min(extraDeduction, extraLimit));
+    // 기본공제(신용·체크)는 기본한도, 추가공제(전통시장·대중교통·문화)는 추가한도로 각각 따로 자른다
+    var deduction = Math.min(baseDeduction, baseLimit) + Math.min(extraDeduction, extraLimit);
 
     return {
       threshold: threshold, used: used, gap: Math.max(0, threshold - used),
