@@ -19,7 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B14'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23F2C879' stroke-width='4'/%3E%3Cpath d='M32 20v13l9 6' fill='none' stroke='%23F2C879' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="en" href="https://tax.pickteller.com/en/">
 <link rel="alternate" hreflang="ko" href="../">
-<link rel="stylesheet" href="../assets/styles.css?v=20261215b">
+<link rel="stylesheet" href="../assets/styles.css?v=20261215c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -324,7 +324,7 @@
       <p class="res-sub" id="statusMsg"></p>
 
       <div class="res-rows">
-        <div class="res-row"><span>Final tax if all claimed</span><b id="estTax">—</b></div>
+        <div class="res-row"><span>Final tax if all claimed <span class="hint">national tax</span></span><b id="estTax">—</b></div>
         <div class="res-row"><span>Credit headroom</span><b id="creditRoom">—</b></div>
         <div class="res-row"><span>Pension room left</span><b id="pensionRoom">—</b></div>
         <div class="res-row"><span>Card 25% threshold</span><b id="cardGap">—</b></div>
@@ -334,7 +334,7 @@
         <button type="button" class="btn primary block" id="btnShare">Copy result link</button>
         <button type="button" class="btn ghost block" id="btnPrint">Print · save PDF</button>
       </div>
-      <p class="micro tight">Estimates only. Your employer's settlement and Hometax may differ.</p>
+      <p class="micro tight">Estimates only. Your employer's settlement and Hometax may differ. Pension 4.75% and health/employment insurance 4.97% are applied flat to gross pay as a simplifying assumption; the final-tax figure is national tax, while the saving figures include the 10% local tax.</p>
     </aside>
   </div>
 </section>
@@ -442,7 +442,7 @@
 </footer>
 <noscript><div class="noscript">This calculator needs JavaScript. Please turn it on in your browser.</div></noscript>
 <script src="../assets/vendor/pdf.min.js"></script>
-<script src="../assets/app.js?v=20261215b"></script>
+<script src="../assets/app.js?v=20261215c"></script>
 <script>
 // Operator contact is filled in by script so automated address harvesters cannot read it from the HTML.
 document.querySelectorAll('.js-contact').forEach(function (a) {

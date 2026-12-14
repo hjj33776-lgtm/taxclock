@@ -378,6 +378,10 @@ details p b{color:var(--text)}
 @media (max-width:600px){
   .qf-grid{grid-template-columns:1fr;gap:10px}
 }
+/* 모바일: 입력 글자를 16px로 (iOS가 포커스 때 화면을 확대하지 않게) */
+@media (max-width:640px){
+  .field input,.field select,.field textarea{font-size:16px}
+}
 /* 작은 화면(360px·320px): 패널이 화면 폭을 넘지 않게 하고, 1초 채우기 버튼 글자는 줄바꿈한다 */
 @media (max-width:640px){
   .calc-grid{grid-template-columns:minmax(0,1fr)}

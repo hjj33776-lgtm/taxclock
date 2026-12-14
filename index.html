@@ -24,7 +24,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="환급시계">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B14'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23F2C879' stroke-width='4'/%3E%3Cpath d='M32 20v13l9 6' fill='none' stroke='%23F2C879' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261215b">
+<link rel="stylesheet" href="assets/styles.css?v=20261215c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -330,7 +330,7 @@
       <p class="res-sub" id="statusMsg"></p>
 
       <div class="res-rows">
-        <div class="res-row"><span>모두 반영 시 결정세액</span><b id="estTax">—</b></div>
+        <div class="res-row"><span>모두 반영 시 결정세액 <span class="hint">국세 기준</span></span><b id="estTax">—</b></div>
         <div class="res-row"><span>세액공제 여력</span><b id="creditRoom">—</b></div>
         <div class="res-row"><span>연금계좌 남은 한도</span><b id="pensionRoom">—</b></div>
         <div class="res-row"><span>카드 25% 문턱</span><b id="cardGap">—</b></div>
@@ -340,7 +340,7 @@
         <button type="button" class="btn primary block" id="btnShare">계산기 링크 복사</button>
         <button type="button" class="btn ghost block" id="btnPrint">인쇄 · PDF 저장</button>
       </div>
-      <p class="micro tight">근로소득자 기준 추정치입니다. 실제 결정세액은 회사·국세청 계산과 다를 수 있습니다.</p>
+      <p class="micro tight">근로소득자 기준 추정치입니다. 실제 결정세액은 회사·국세청 계산과 다를 수 있습니다. 국민연금 4.75%·건강보험 등 4.97%는 총급여에 일률 적용한 가정이고, 결정세액 표시는 지방소득세를 뺀 국세입니다(절세액은 지방세 포함).</p>
     </aside>
   </div>
 </section>
@@ -457,7 +457,7 @@
 
 <noscript><div class="noscript">이 계산기는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</div></noscript>
 <script src="assets/vendor/pdf.min.js"></script>
-<script src="assets/app.js?v=20261215b"></script>
+<script src="assets/app.js?v=20261215c"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {

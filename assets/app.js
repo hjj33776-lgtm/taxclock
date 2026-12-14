@@ -30,7 +30,7 @@
       rateLow: 0.17, rateHigh: 0.15, cap: 10000000
     },
     medical: { floorRate: 0.03, rate: 0.15 },
-    donation: { rate: 0.15, highRate: 0.30, highFrom: 10000000, hometownFirst: 200000, hometownRate: 0.40 },
+    donation: { rate: 0.15, highRate: 0.30, highFrom: 10000000, hometownLow: 100000, hometownFirst: 200000, hometownRate: 0.40 },
     basicDeduction: 1500000,
     standardCredit: 130000,
     childCredit: function (n) {
@@ -103,7 +103,7 @@
     var baseDeduction = creditLeft * RULES.card.credit + debitLeft * RULES.card.debit;
     var extraDeduction = marketLeft * RULES.card.market + cultureLeft * cultureRate;
 
-    var baseLimit = RULES.card.baseLimit(g) + Math.min(s.children, 3) * RULES.card.childBonus(g);
+    var baseLimit = RULES.card.baseLimit(g) + Math.min(s.children, 2) * RULES.card.childBonus(g);   // 자녀 2명 이상은 400만원까지
     var extraLimit = RULES.card.extraLimit(g);
     // 기본공제(신용·체크)는 기본한도, 추가공제(전통시장·대중교통·문화)는 추가한도로 각각 따로 자른다
     var deduction = Math.min(baseDeduction, baseLimit) + Math.min(extraDeduction, extraLimit);
@@ -129,8 +129,12 @@
     var general = s.donation <= RULES.donation.highFrom
       ? s.donation * RULES.donation.rate
       : RULES.donation.highFrom * RULES.donation.rate + (s.donation - RULES.donation.highFrom) * RULES.donation.highRate;
-    var home = Math.min(s.hometown, RULES.donation.hometownFirst) * RULES.donation.hometownRate
-      + Math.max(0, s.hometown - RULES.donation.hometownFirst) * RULES.donation.rate;
+    // 고향사랑기부금: 10만원 이하 100/110, 10만원 초과~200만원 40%, 200만원 초과 15%
+    var h = Math.max(0, s.hometown);
+    var tier1 = Math.min(h, RULES.donation.hometownLow);
+    var tier2 = Math.min(Math.max(0, h - RULES.donation.hometownLow), RULES.donation.hometownFirst - RULES.donation.hometownLow);
+    var tier3 = Math.max(0, h - RULES.donation.hometownFirst);
+    var home = tier1 * (100 / 110) + tier2 * RULES.donation.hometownRate + tier3 * RULES.donation.rate;
     return general + home;
   }
 
@@ -612,9 +616,9 @@
         title: L ? '기부금 세액공제 ' + fmt(donC) + '원' : 'Donation credit ' + fmt(donC) + ' KRW',
         desc: L
           ? (s.hometown > 0
-            ? '고향사랑기부금은 <b>20만원까지 40%</b>, 그 위는 15%. 12월 31일까지 기부해야 올해 공제됩니다.'
+            ? '고향사랑기부금은 <b>10만원 이하 100/110(약 90.9%)</b>, 10만원 초과~200만원 40%, 200만원 초과분 15%로 공제됩니다. 12월 31일까지 기부해야 올해 공제됩니다.'
             : '일반 기부금은 15%(1,000만원 초과분 30%). 영수증이 간소화에 늦게 올라오는 경우가 있어 직접 확인하세요.')
-          : 'Hometown donations: 40% up to 200k KRW, 15% above. Other donations 15% (30% above 10M).',
+          : 'Hometown donations: 100/110 (about 90.9%) on the first 100k KRW, 40% from 100k to 2M, 15% above 2M. Other donations 15% (30% above 10M).',
         why: L ? '조세특례제한법 제58조, 소득세법 제59조의4.' : 'Special Tax Treatment Control Act §58.',
         tags: [{ text: L ? '12.31 마감' : 'Dec 31', tone: 'hot' }]
       });
