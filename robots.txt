@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hjj33776-lgtm.github.io/taxclock/sitemap.xml
