@@ -818,7 +818,7 @@
 
     var avgBtn = document.getElementById('btnAvgFill');
     if (avgBtn) avgBtn.addEventListener('click', function () {
-      var g = val('gross');
+      var g = num('gross');
       if (!g || g < 10000000) {
         g = 48000000;
         var gEl = document.getElementById('gross');
