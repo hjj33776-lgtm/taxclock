@@ -13,7 +13,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="환급시계 — 12월 31일이 지나면 사라지는 돈">
 <meta property="og:description" content="내 총급여 기준으로, 올해 안에 챙길 수 있는 절세액을 계산합니다.">
-<meta name="theme-color" content="#070B14">
+<meta name="theme-color" content="#0B0F19">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="환급시계">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B14'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23F2C879' stroke-width='4'/%3E%3Cpath d='M32 20v13l9 6' fill='none' stroke='%23F2C879' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/styles.css?v=20261214d">
 <script type="application/ld+json">
@@ -446,5 +451,12 @@
 <noscript><div class="noscript">이 계산기는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</div></noscript>
 <script src="assets/vendor/pdf.min.js"></script>
 <script src="assets/app.js?v=20261214d"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
 </body>
 </html>

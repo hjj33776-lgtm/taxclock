@@ -1,0 +1,29 @@
+{
+  "name": "환급시계 — 2026 연말정산 절세 계산기",
+  "short_name": "환급시계",
+  "description": "12월 31일 전에 아낄 수 있는 세금을 원 단위로 계산하는 1초 환급 계산기",
+  "start_url": "/?pwa=1",
+  "display": "standalone",
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
