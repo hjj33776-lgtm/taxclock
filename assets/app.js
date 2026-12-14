@@ -803,6 +803,224 @@
     var print = document.getElementById('btnPrint');
     if (print) print.addEventListener('click', function () { window.print(); });
 
+    /* ---------- 1초 딸깍 자동 채움 (평균 통계 + 홈택스 PDF) ---------- */
+    var qfStatus = document.getElementById('qfStatus');
+    var pdfPwBox = document.getElementById('pdfPwBox');
+    var pdfPwInput = document.getElementById('pdfPwInput');
+    var pdfPwBtn = document.getElementById('pdfPwBtn');
+    var pendingPdfData = null;
+
+    function setQfStatus(kind, msg) {
+      if (!qfStatus) return;
+      qfStatus.className = 'qf-status' + (kind ? ' is-' + kind : '');
+      qfStatus.textContent = msg || '';
+    }
+
+    var avgBtn = document.getElementById('btnAvgFill');
+    if (avgBtn) avgBtn.addEventListener('click', function () {
+      var g = val('gross');
+      if (!g || g < 10000000) {
+        g = 48000000;
+        var gEl = document.getElementById('gross');
+        if (gEl) gEl.value = g.toLocaleString(LOCALE);
+      }
+      var avgMap = {
+        cardCredit: Math.round((g * 0.28) / 100000) * 100000,
+        cardDebit: Math.round((g * 0.10) / 100000) * 100000,
+        cardMarket: Math.round((g * 0.015) / 100000) * 100000,
+        cardCulture: g <= 70000000 ? Math.round((g * 0.01) / 100000) * 100000 : 0,
+        pensionSavings: g >= 40000000 ? 2400000 : 1200000,
+        pensionIrp: g >= 60000000 ? 1200000 : 0,
+        medical: Math.round((g * 0.035) / 100000) * 100000,
+        hometown: 100000,
+        donation: 0
+      };
+      Object.keys(avgMap).forEach(function (k) {
+        var el = document.getElementById(k);
+        if (el) el.value = avgMap[k].toLocaleString(LOCALE);
+      });
+      if (pdfPwBox) pdfPwBox.classList.remove('is-open');
+      render();
+      setQfStatus('ok', LANG === 'en'
+        ? 'Filled with national average spending for ' + g.toLocaleString('en-US') + ' KRW salary. Adjust any field to match yours!'
+        : '총급여 ' + (g / 10000).toLocaleString('ko-KR') + '만 원 직장인의 국세청 평균 통계로 채웠습니다. 실제 내 금액에 맞게 살짝만 수정해 보세요!');
+    });
+
+    function extractAmountFromChunk(chunk) {
+      if (!chunk) return 0;
+      var cleaned = chunk.replace(/\d{4}[-./]\d{1,2}[-./]\d{1,2}/g, ' ').replace(/\d{6}-\d{7}/g, ' ');
+      var matches = cleaned.match(/\b\d{1,3}(?:,\d{3})+\b|\b\d{5,9}\b/g);
+      if (!matches) return 0;
+      for (var i = 0; i < matches.length; i++) {
+        var n = parseInt(matches[i].replace(/,/g, ''), 10);
+        if (n >= 1000 && n <= 500000000 && !(n >= 2015 && n <= 2035)) {
+          return n;
+        }
+      }
+      return 0;
+    }
+
+    function findKeywordAmount(text, regexList) {
+      for (var i = 0; i < regexList.length; i++) {
+        var re = regexList[i];
+        var m = re.exec(text);
+        if (m) {
+          var slice = text.slice(m.index, m.index + 160);
+          var amt = extractAmountFromChunk(slice);
+          if (amt > 0) return amt;
+        }
+      }
+      return 0;
+    }
+
+    function parseHometaxText(fullText) {
+      var text = fullText.replace(/\s+/g, ' ');
+      var found = {};
+      var labels = [];
+
+      var grossAmt = findKeywordAmount(text, [/총급여(?:\s*액)?/]);
+      if (grossAmt >= 10000000) { found.gross = grossAmt; labels.push(LANG === 'en' ? 'Gross' : '총급여'); }
+
+      var creditAmt = findKeywordAmount(text, [/신용카드(?:\s*\(?\s*일반\s*\)?)?(?:\s*사용액|\s*합계)?/]);
+      if (creditAmt > 0) { found.cardCredit = creditAmt; labels.push(LANG === 'en' ? 'Credit' : '신용카드'); }
+
+      var debitAmt = findKeywordAmount(text, [/직불[·ㆍ\s]*선불카드(?:\s*등)?/, /체크카드/]);
+      var cashAmt = findKeywordAmount(text, [/현금영수증/]);
+      if (debitAmt + cashAmt > 0) { found.cardDebit = debitAmt + cashAmt; labels.push(LANG === 'en' ? 'Debit/Cash' : '체크·현금'); }
+
+      var marketAmt = findKeywordAmount(text, [/전통시장/]);
+      var transitAmt = findKeywordAmount(text, [/대중교통/]);
+      if (marketAmt + transitAmt > 0) { found.cardMarket = marketAmt + transitAmt; labels.push(LANG === 'en' ? 'Market/Transit' : '전통시장·교통'); }
+
+      var cultureAmt = findKeywordAmount(text, [/도서[·ㆍ\s]*공연/, /문화비/]);
+      if (cultureAmt > 0) { found.cardCulture = cultureAmt; labels.push(LANG === 'en' ? 'Culture' : '도서·공연'); }
+
+      var pensionSav = findKeywordAmount(text, [/연금저축/]);
+      if (pensionSav > 0) { found.pensionSavings = pensionSav; labels.push(LANG === 'en' ? 'Pension' : '연금저축'); }
+
+      var irpAmt = findKeywordAmount(text, [/개인형\s*퇴직연금/, /퇴직연금/, /IRP/i]);
+      if (irpAmt > 0) { found.pensionIrp = irpAmt; labels.push('IRP'); }
+
+      var medAmt = findKeywordAmount(text, [/의료비(?:\s*세액공제|\s*납입금액|\s*합계)?/]);
+      if (medAmt > 0) { found.medical = medAmt; labels.push(LANG === 'en' ? 'Medical' : '의료비'); }
+
+      var homeAmt = findKeywordAmount(text, [/고향사랑\s*기부금/]);
+      if (homeAmt > 0) { found.hometown = homeAmt; labels.push(LANG === 'en' ? 'Hometown' : '고향사랑'); }
+
+      var donAmt = findKeywordAmount(text, [/(?:법정|지정|일반)?\s*기부금(?:\s*합계|\s*금액)?/]);
+      if (donAmt > 0 && donAmt !== homeAmt) { found.donation = donAmt; labels.push(LANG === 'en' ? 'Donation' : '기부금'); }
+
+      var rentAmt = findKeywordAmount(text, [/월세액(?:\s*세액공제)?/]);
+      if (rentAmt > 0) {
+        found.rent = rentAmt;
+        var hEl = document.getElementById('housing');
+        if (hEl) hEl.value = 'rent';
+        labels.push(LANG === 'en' ? 'Rent' : '월세');
+      }
+
+      return { found: found, labels: labels };
+    }
+
+    function processPdfBuffer(arrayBuffer, password) {
+      if (!window.pdfjsLib) {
+        setQfStatus('err', LANG === 'en' ? 'PDF engine failed to load. Please refresh.' : 'PDF 분석 엔진을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.');
+        return;
+      }
+      var isEn = location.pathname.indexOf('/en') !== -1;
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = (isEn ? '../' : '') + 'assets/vendor/pdf.worker.min.js';
+
+      setQfStatus('info', LANG === 'en' ? 'Reading PDF in your browser…' : '브라우저에서 PDF를 읽고 있습니다… (외부 전송 없음)');
+      var opts = { data: arrayBuffer.slice(0) };
+      if (password) opts.password = password;
+
+      window.pdfjsLib.getDocument(opts).promise.then(function (pdf) {
+        if (pdfPwBox) pdfPwBox.classList.remove('is-open');
+        var pages = [];
+        for (var p = 1; p <= pdf.numPages; p++) {
+          pages.push(pdf.getPage(p).then(function (page) {
+            return page.getTextContent().then(function (tc) {
+              return tc.items.map(function (it) { return it.str; }).join(' ');
+            });
+          }));
+        }
+        return Promise.all(pages);
+      }).then(function (pageTexts) {
+        if (!pageTexts) return;
+        var fullText = pageTexts.join('\n');
+        var parsed = parseHometaxText(fullText);
+        if (parsed.labels.length === 0) {
+          setQfStatus('err', LANG === 'en'
+            ? 'No tax deduction numbers found in this PDF. Try the Hometax Simplified PDF or use "Fill with Salary Average".'
+            : 'PDF에서 연말정산 항목 숫자를 찾지 못했습니다. 홈택스 [연말정산 간소화 PDF]가 맞는지 확인하거나 오른쪽 [내 연봉 평균으로 채우기]를 써 보세요!');
+          return;
+        }
+        Object.keys(parsed.found).forEach(function (k) {
+          var el = document.getElementById(k);
+          if (el) el.value = parsed.found[k].toLocaleString(LOCALE);
+        });
+        syncRentField();
+        render();
+        setQfStatus('ok', LANG === 'en'
+          ? 'Auto-filled from PDF (' + parsed.labels.join(', ') + ')!'
+          : 'PDF에서 [' + parsed.labels.join(', ') + '] 항목을 자동으로 찾아 채웠습니다!');
+      }).catch(function (err) {
+        if (err && (err.name === 'PasswordException' || (err.message && err.message.indexOf('password') !== -1))) {
+          if (pdfPwBox) {
+            pdfPwBox.classList.add('is-open');
+            if (pdfPwInput) { pdfPwInput.value = ''; pdfPwInput.focus(); }
+          }
+          setQfStatus('info', LANG === 'en'
+            ? 'This PDF is locked. Enter password (usually birth date YYMMDD).'
+            : '암호가 걸린 홈택스 PDF입니다. 아래에 생년월일 6자리를 입력해 주세요.');
+        } else {
+          setQfStatus('err', LANG === 'en'
+            ? 'Could not read this PDF file. Please check the file or use Salary Average.'
+            : 'PDF 파일을 읽는 중 오류가 발생했습니다. 파일 형식을 확인해 주세요.');
+        }
+      });
+    }
+
+    function handlePdfFile(file) {
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        pendingPdfData = ev.target.result;
+        processPdfBuffer(pendingPdfData, '');
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    var pdfInput = document.getElementById('pdfUploadInput');
+    if (pdfInput) pdfInput.addEventListener('change', function (e) {
+      if (e.target.files && e.target.files[0]) {
+        handlePdfFile(e.target.files[0]);
+        e.target.value = '';
+      }
+    });
+
+    var pdfDropZone = document.getElementById('pdfDropZone');
+    if (pdfDropZone) {
+      pdfDropZone.addEventListener('dragover', function (e) { e.preventDefault(); pdfDropZone.classList.add('dragover'); });
+      pdfDropZone.addEventListener('dragleave', function () { pdfDropZone.classList.remove('dragover'); });
+      pdfDropZone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        pdfDropZone.classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handlePdfFile(e.dataTransfer.files[0]);
+        }
+      });
+    }
+
+    if (pdfPwBtn) pdfPwBtn.addEventListener('click', function () {
+      if (pendingPdfData && pdfPwInput) processPdfBuffer(pendingPdfData, pdfPwInput.value.trim());
+    });
+    if (pdfPwInput) pdfPwInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (pendingPdfData) processPdfBuffer(pendingPdfData, pdfPwInput.value.trim());
+      }
+    });
+
     loadFromQuery();
   }
 

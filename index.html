@@ -114,6 +114,31 @@
         </div>
       </div>
 
+      <div class="quick-fill" id="quickFillBox">
+        <div class="qf-grid">
+          <label class="qf-btn" for="pdfUploadInput" id="pdfDropZone">
+            <span class="qf-icon">📄</span>
+            <span class="qf-text">
+              <strong>홈택스 PDF로 1초 채움</strong>
+              <small>간소화 PDF 올리면 자동 입력 (서버 전송 0)</small>
+            </span>
+            <input type="file" id="pdfUploadInput" accept="application/pdf,.pdf" style="display:none">
+          </label>
+          <button type="button" class="qf-btn" id="btnAvgFill">
+            <span class="qf-icon">📊</span>
+            <span class="qf-text">
+              <strong>내 연봉 평균으로 채우기</strong>
+              <small>국세청 통계 기준 카드·의료비·연금 자동 입력</small>
+            </span>
+          </button>
+        </div>
+        <div class="qf-pw" id="pdfPwBox">
+          <input type="password" id="pdfPwInput" placeholder="PDF 비밀번호 (생년월일 6자리 예: 920217)" autocomplete="off">
+          <button type="button" id="pdfPwBtn">잠금 해제</button>
+        </div>
+        <div class="qf-status" id="qfStatus" role="status" aria-live="polite"></div>
+      </div>
+
       <fieldset>
         <div class="legend"><span class="step">01</span> 소득</div>
         <div class="field">
@@ -419,6 +444,7 @@
 </footer>
 
 <noscript><div class="noscript">이 계산기는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</div></noscript>
+<script src="assets/vendor/pdf.min.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

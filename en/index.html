@@ -114,6 +114,31 @@
         </div>
       </div>
 
+      <div class="quick-fill" id="quickFillBox">
+        <div class="qf-grid">
+          <label class="qf-btn" for="pdfUploadInput" id="pdfDropZone">
+            <span class="qf-icon">📄</span>
+            <span class="qf-text">
+              <strong>Auto-fill from Hometax PDF</strong>
+              <small>1-sec local parse (0 server upload)</small>
+            </span>
+            <input type="file" id="pdfUploadInput" accept="application/pdf,.pdf" style="display:none">
+          </label>
+          <button type="button" class="qf-btn" id="btnAvgFill">
+            <span class="qf-icon">📊</span>
+            <span class="qf-text">
+              <strong>Fill with Salary Average</strong>
+              <small>NTS national average for your income</small>
+            </span>
+          </button>
+        </div>
+        <div class="qf-pw" id="pdfPwBox">
+          <input type="password" id="pdfPwInput" placeholder="PDF password (YYMMDD e.g. 920217)" autocomplete="off">
+          <button type="button" id="pdfPwBtn">Unlock</button>
+        </div>
+        <div class="qf-status" id="qfStatus" role="status" aria-live="polite"></div>
+      </div>
+
       <fieldset>
         <div class="legend"><span class="step">01</span> Income</div>
         <div class="field">
@@ -411,6 +436,7 @@
   </div>
 </footer>
 <noscript><div class="noscript">This calculator needs JavaScript. Please turn it on in your browser.</div></noscript>
+<script src="../assets/vendor/pdf.min.js"></script>
 <script src="../assets/app.js"></script>
 </body>
 </html>
