@@ -72,7 +72,11 @@
   }
   function earnedTaxCredit(tax, g) {
     var c = tax <= 1300000 ? tax * 0.55 : 1300000 * 0.55 + (tax - 1300000) * 0.30;
-    var cap = g <= 33000000 ? 740000 : g <= 70000000 ? 660000 : g <= 120000000 ? 500000 : 200000;
+    var cap;
+    if (g <= 33000000) cap = 740000;
+    else if (g <= 70000000) cap = Math.max(660000, 740000 - (g - 33000000) * 0.008);
+    else if (g <= 120000000) cap = Math.max(500000, 660000 - (g - 70000000) * 0.5);
+    else cap = Math.max(200000, 500000 - (g - 120000000) * 0.5);
     return Math.min(c, cap);
   }
 
@@ -369,8 +373,10 @@
   function num(id) {
     var el = document.getElementById(id);
     if (!el) return 0;
-    var v = String(el.value || '').replace(/[^\d]/g, '');
-    return v ? parseInt(v, 10) : 0;
+    var raw = String(el.value || '').trim();
+    if (raw.charAt(0) === '-') return 0;
+    var v = raw.replace(/[^\d]/g, '');
+    return v ? Math.min(parseInt(v, 10), 10000000000) : 0;
   }
   function state() {
     return {
@@ -426,14 +432,23 @@
       if (rentC > 0) {
         var rRate = g <= RULES.rent.threshold ? RULES.rent.rateLow : RULES.rent.rateHigh;
         var rawRentWithLocal = won(rentC * (1 + RULES.localTax));
-        var rentCapNote = rentSaving < rawRentWithLocal
-          ? (L
-            ? ' <b>※</b> 단순 계산(' + fmt(rawRentWithLocal) + '원)보다 적은 이유는 현재 예상 결정세액 한도까지만 공제되기 때문입니다.'
-            : ' <b>Note:</b> Capped by your remaining estimated income tax (' + fmt(rentSaving) + ' KRW).')
-          : '';
+        var otherSpecial = medicalCredit(s) + donationCredit(s);
+        var stdDiff = otherSpecial < RULES.standardCredit ? won((RULES.standardCredit - otherSpecial) * (1 + RULES.localTax)) : 0;
+        var rentCapNote = '';
+        if (rentSaving < rawRentWithLocal) {
+          if (stdDiff > 0 && Math.abs((rawRentWithLocal - stdDiff) - rentSaving) <= 20) {
+            rentCapNote = L
+              ? ' <b>※</b> 단순 계산(' + fmt(rawRentWithLocal) + '원)보다 ' + fmt(stdDiff) + '원 적은 이유는 특별세액공제 적용 시 기본 표준세액공제(지방세 포함 143,000원)를 대체하기 때문입니다.'
+              : ' <b>Note:</b> ' + fmt(stdDiff) + ' KRW less than the raw calculation because claiming special credits replaces the standard credit (143,000 KRW incl. local tax).';
+          } else {
+            rentCapNote = L
+              ? ' <b>※</b> 단순 계산(' + fmt(rawRentWithLocal) + '원)보다 적은 이유는 표준세액공제 대체 또는 현재 예상 결정세액 한도 때문입니다.'
+              : ' <b>Note:</b> Lower than the raw calculation due to standard credit replacement or your remaining estimated income tax.';
+          }
+        }
         items.push({
           key: 'rent', amount: rentSaving, short: L ? '월세 세액공제' : 'Rent credit',
-          title: L ? '월세 세액공제 ' + fmt(rentC) + '원 챙기기' : 'Claim the rent tax credit: ' + fmt(rentC) + ' KRW',
+          title: L ? '월세 세액공제 ' + fmt(rentC) + '원 챙기기 (순절세 ' + fmt(rentSaving) + '원)' : 'Claim rent credit: ' + fmt(rentC) + ' KRW (net +' + fmt(rentSaving) + ' KRW)',
           desc: (L
             ? '연 월세 <b>' + fmt(Math.min(s.rent, RULES.rent.cap)) + '원</b> × <b>' + pct(rRate) + '%</b> (총급여 ' + (g <= RULES.rent.threshold ? '5,500만원 이하' : '8,000만원 이하') + ' 구간). 회사에 <b>임대차계약서 사본·계좌이체 내역</b>을 내야 반영됩니다.'
             : 'Annual rent <b>' + fmt(Math.min(s.rent, RULES.rent.cap)) + ' KRW</b> × <b>' + pct(rRate) + '%</b>. Submit the lease copy and bank transfer records to your employer.') + rentCapNote,
@@ -474,20 +489,35 @@
           ? ' <b>※</b> 단순 계산(' + fmt(rawPensionWithLocal) + '원)보다 적은 이유: 현재 예상 결정세액 한도까지만 공제되므로 최대 <b>' + fmt(pensionSaving) + '원</b>까지만 줄어듭니다(약 <b>' + fmt(effDeposit) + '원</b>만 넣어도 한도 도달).'
           : ' <b>Note:</b> Capped by your remaining tax bill (' + fmt(pensionSaving) + ' KRW max; depositing ~' + fmt(effDeposit) + ' KRW reaches it).')
         : '';
-      items.push({
-        key: 'pension', amount: pensionSaving, deposit: deposit, short: L ? '연금저축·IRP' : 'Pension / IRP',
-        title: L ? '연금저축·IRP에 ' + fmt(deposit) + '원 더 넣기' : 'Put ' + fmt(deposit) + ' KRW more into a pension / IRP',
-        desc: (L
-          ? '올해 납입 <b>' + fmt(base.pension.total) + '원</b>, 900만원 한도 중 <b>' + fmt(roomPension) + '원</b>이 남았습니다. 공제율 <b>' + pct(pensionRateWithLocal) + '%</b>(지방소득세 포함). 12월 31일 입금분까지 2026년 귀속에 반영됩니다.'
-          : 'Paid so far <b>' + fmt(base.pension.total) + ' KRW</b>; <b>' + fmt(roomPension) + ' KRW</b> of the 9,000,000 limit is left. Credit rate <b>' + pct(pensionRateWithLocal) + '%</b> incl. local tax. Deposits by Dec 31 count for 2026.') + pensionCapNote,
-        why: L
-          ? '소득세법 제59조의3. 연금저축 600만원, IRP·DC 추가납입과 합쳐 900만원까지 세액공제. 중도해지하면 받은 공제액에 기타소득세 16.5%가 붙으니 3년 이상 묶어둘 돈으로 넣으세요.'
-          : 'Income Tax Act §59-3. 6M KRW in pension savings, 9M KRW combined with IRP/DC. Early withdrawal is taxed at 16.5% on the credited amount.',
-        tags: [
-          { text: L ? '12.31 마감' : 'Dec 31 deadline', tone: 'hot' },
-          { text: L ? '넣은 돈의 ' + pct(base.pensionRate * (1 + RULES.localTax)) + '% 회수' : pct(base.pensionRate * (1 + RULES.localTax)) + '% back', tone: 'gold' }
-        ]
-      });
+      if (pensionSaving <= 0) {
+        items.push({
+          key: 'pension', amount: 0, deposit: 0, short: L ? '연금저축·IRP' : 'Pension / IRP',
+          variant: 'none',
+          title: L ? '연금계좌 추가 납입 실익 없음 (결정세액 0원)' : 'No extra tax saving from adding to pension / IRP',
+          desc: L
+            ? '900만원 한도 중 <b>' + fmt(roomPension) + '원</b>이 남아 있지만, 현재 예상 결정세액이 이미 0원이라 추가로 넣어도 이번 연말정산 환급액은 늘어나지 않습니다.'
+            : 'Although <b>' + fmt(roomPension) + ' KRW</b> of your 9M limit remains, your estimated income tax is already 0 KRW, so extra deposits will not increase this year’s refund.',
+          why: L
+            ? '소득세법 제59조의3. 세액공제는 산출세액(결정세액) 한도까지만 적용됩니다. 노후 자금 목적이 아니라면 세액공제용 추가 납입은 불필요합니다.'
+            : 'Income Tax Act §59-3. Tax credits cannot reduce your income tax below zero.',
+          tags: [{ text: L ? '추가 절세 0원' : '0 KRW extra saving', tone: '' }]
+        });
+      } else {
+        items.push({
+          key: 'pension', amount: pensionSaving, deposit: deposit, short: L ? '연금저축·IRP' : 'Pension / IRP',
+          title: L ? '연금저축·IRP에 ' + fmt(deposit) + '원 더 넣기' : 'Put ' + fmt(deposit) + ' KRW more into a pension / IRP',
+          desc: (L
+            ? '올해 납입 <b>' + fmt(base.pension.total) + '원</b>, 900만원 한도 중 <b>' + fmt(roomPension) + '원</b>이 남았습니다. 적용 공제율 <b>' + pct(pensionRateWithLocal) + '%</b>(지방소득세 포함). 12월 31일 입금분까지 2026년 귀속에 반영됩니다.'
+            : 'Paid so far <b>' + fmt(base.pension.total) + ' KRW</b>; <b>' + fmt(roomPension) + ' KRW</b> of the 9,000,000 limit is left. Credit rate <b>' + pct(pensionRateWithLocal) + '%</b> incl. local tax. Deposits by Dec 31 count for 2026.') + pensionCapNote,
+          why: L
+            ? '소득세법 제59조의3. 연금저축 600만원, IRP·DC 추가납입과 합쳐 900만원까지 세액공제. 중도해지하면 받은 공제액에 기타소득세 16.5%가 붙으니 3년 이상 묶어둘 돈으로 넣으세요.'
+            : 'Income Tax Act §59-3. 6M KRW in pension savings, 9M KRW combined with IRP/DC. Early withdrawal is taxed at 16.5% on the credited amount.',
+          tags: [
+            { text: L ? '12.31 마감' : 'Dec 31 deadline', tone: 'hot' },
+            { text: L ? '공제율 ' + pct(pensionRateWithLocal) + '% (결정세액 한도 내)' : pct(pensionRateWithLocal) + '% credit (up to tax owed)', tone: 'gold' }
+          ]
+        });
+      }
     } else {
       items.push({
         key: 'pension', amount: 0, short: L ? '연금저축·IRP' : 'Pension / IRP',
