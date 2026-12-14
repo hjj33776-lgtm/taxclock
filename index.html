@@ -13,6 +13,10 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="환급시계 — 12월 31일이 지나면 사라지는 돈">
 <meta property="og:description" content="내 총급여 기준으로, 올해 안에 챙길 수 있는 절세액을 계산합니다.">
+<meta property="og:image" content="https://tax.pickteller.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0F19">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -20,7 +24,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="환급시계">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070B14'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23F2C879' stroke-width='4'/%3E%3Cpath d='M32 20v13l9 6' fill='none' stroke='%23F2C879' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css?v=20261214d">
+<link rel="stylesheet" href="assets/styles.css?v=20261214e">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -58,7 +62,7 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">2026년 귀속 연말정산 · 2027년 1~2월 정산</p>
+      <p class="eyebrow">2026년 귀속 근로소득자 연말정산 · 2027년 1~2월 정산</p>
       <h1>12월 31일이 지나면<br><em>사라지는 돈</em>이 있습니다</h1>
       <p class="lede">연금저축·IRP 납입, 월세 공제, 카드 문턱, 고향사랑기부 — <b>올해 안에만 반영되는 항목</b>만 골라, 내 총급여 기준으로 <b>얼마를 아낄 수 있는지</b> 원 단위로 계산합니다.</p>
 
@@ -319,6 +323,7 @@
     </form>
 
     <aside class="panel result" id="resultPanel" aria-live="polite">
+      <p class="sample-badge" id="sampleBadge">예시 기준 (총급여 4,800만원)</p>
       <p class="res-eyebrow">12월 31일 전에 아낄 수 있는 세금</p>
       <p class="res-amount" id="totalSaving">0<span>원</span></p>
       <p class="res-sub" id="statusMsg"></p>
@@ -331,10 +336,10 @@
       </div>
 
       <div class="res-actions">
-        <button type="button" class="btn primary block" id="btnShare">결과 링크 복사</button>
+        <button type="button" class="btn primary block" id="btnShare">계산기 링크 복사</button>
         <button type="button" class="btn ghost block" id="btnPrint">인쇄 · PDF 저장</button>
       </div>
-      <p class="micro tight">추정치입니다. 실제 결정세액은 회사·국세청 계산과 다를 수 있습니다.</p>
+      <p class="micro tight">근로소득자 기준 추정치입니다. 실제 결정세액은 회사·국세청 계산과 다를 수 있습니다.</p>
     </aside>
   </div>
 </section>
@@ -418,7 +423,7 @@
   </div>
 </section>
 
-<section class="sources">
+<section class="sources" id="sources">
   <div class="wrap narrow">
     <h2>계산 기준</h2>
     <ul>
@@ -437,12 +442,13 @@
   <div class="wrap foot-inner">
     <div>
       <p class="foot-brand">환급시계 <span>TAXCLOCK</span></p>
-      <p class="foot-desc">12월 31일이 지나면 사라지는 돈을 계산합니다. 2026년 귀속 기준 · 최종 확인 2026-12-14.</p>
+      <p class="foot-desc">12월 31일이 지나면 사라지는 돈을 계산합니다. 2026년 귀속 근로소득자 기준 · 운영: <a href="https://pickteller.com" target="_blank" rel="noopener">Pickteller</a> · 문의: <a href="mailto:hjj33776@gmail.com">hjj33776@gmail.com</a></p>
     </div>
     <nav class="foot-nav">
       <a href="#calculator">계산기</a>
       <a href="#actions">할 일</a>
       <a href="#faq">FAQ</a>
+      <a href="#sources">면책·개인정보</a>
       <a href="en/" hreflang="en" lang="en">English</a>
     </nav>
   </div>
@@ -450,7 +456,7 @@
 
 <noscript><div class="noscript">이 계산기는 자바스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</div></noscript>
 <script src="assets/vendor/pdf.min.js"></script>
-<script src="assets/app.js?v=20261214d"></script>
+<script src="assets/app.js?v=20261214e"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {

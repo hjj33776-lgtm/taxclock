@@ -378,3 +378,11 @@ details p b{color:var(--text)}
 @media (max-width:600px){
   .qf-grid{grid-template-columns:1fr;gap:10px}
 }
+.sample-badge{
+  display:inline-block;margin:0 0 8px;padding:3px 10px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.02em;
+  background:rgba(242,200,121,.14);color:var(--gold);border:1px solid rgba(242,200,121,.35);
+}
+.sample-badge.is-user{
+  background:rgba(74,222,128,.12);color:#4ade80;border-color:rgba(74,222,128,.35);
+}

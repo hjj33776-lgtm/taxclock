@@ -425,12 +425,18 @@
     if (s.housing === 'rent' && s.rent > 0) {
       if (rentC > 0) {
         var rRate = g <= RULES.rent.threshold ? RULES.rent.rateLow : RULES.rent.rateHigh;
+        var rawRentWithLocal = won(rentC * (1 + RULES.localTax));
+        var rentCapNote = rentSaving < rawRentWithLocal
+          ? (L
+            ? ' <b>※</b> 단순 계산(' + fmt(rawRentWithLocal) + '원)보다 적은 이유는 현재 예상 결정세액 한도까지만 공제되기 때문입니다.'
+            : ' <b>Note:</b> Capped by your remaining estimated income tax (' + fmt(rentSaving) + ' KRW).')
+          : '';
         items.push({
           key: 'rent', amount: rentSaving, short: L ? '월세 세액공제' : 'Rent credit',
           title: L ? '월세 세액공제 ' + fmt(rentC) + '원 챙기기' : 'Claim the rent tax credit: ' + fmt(rentC) + ' KRW',
-          desc: L
+          desc: (L
             ? '연 월세 <b>' + fmt(Math.min(s.rent, RULES.rent.cap)) + '원</b> × <b>' + pct(rRate) + '%</b> (총급여 ' + (g <= RULES.rent.threshold ? '5,500만원 이하' : '8,000만원 이하') + ' 구간). 회사에 <b>임대차계약서 사본·계좌이체 내역</b>을 내야 반영됩니다.'
-            : 'Annual rent <b>' + fmt(Math.min(s.rent, RULES.rent.cap)) + ' KRW</b> × <b>' + pct(rRate) + '%</b>. Submit the lease copy and bank transfer records to your employer.',
+            : 'Annual rent <b>' + fmt(Math.min(s.rent, RULES.rent.cap)) + ' KRW</b> × <b>' + pct(rRate) + '%</b>. Submit the lease copy and bank transfer records to your employer.') + rentCapNote,
           why: L
             ? '조세특례제한법 제95조의2. 총급여 8,000만원 이하 무주택 세대주, 85㎡ 이하 또는 기준시가 4억원 이하 주택, 계약서 주소와 주민등록 주소 일치가 요건입니다. 2026년 지급분부터 주소가 다른 배우자도 각자 공제(부부 합산 1,000만원).'
             : 'Special Tax Treatment Control Act §95-2. Gross salary ≤ 80M KRW, homeless household head, home ≤ 85㎡ or ≤ 400M KRW, matching addresses.',
@@ -460,12 +466,20 @@
       var cappedSavings = Math.min(s.pensionSavings, RULES.pension.savingsCap);
       var addSavings = Math.min(roomPension, Math.max(0, RULES.pension.savingsCap - cappedSavings));
       var deposit = addSavings + (roomPension - addSavings);
+      var pensionRateWithLocal = base.pensionRate * (1 + RULES.localTax);
+      var rawPensionWithLocal = won(deposit * pensionRateWithLocal);
+      var effDeposit = pensionRateWithLocal > 0 ? Math.min(deposit, won(pensionSaving / pensionRateWithLocal)) : deposit;
+      var pensionCapNote = pensionSaving < rawPensionWithLocal
+        ? (L
+          ? ' <b>※</b> 단순 계산(' + fmt(rawPensionWithLocal) + '원)보다 적은 이유: 현재 예상 결정세액 한도까지만 공제되므로 최대 <b>' + fmt(pensionSaving) + '원</b>까지만 줄어듭니다(약 <b>' + fmt(effDeposit) + '원</b>만 넣어도 한도 도달).'
+          : ' <b>Note:</b> Capped by your remaining tax bill (' + fmt(pensionSaving) + ' KRW max; depositing ~' + fmt(effDeposit) + ' KRW reaches it).')
+        : '';
       items.push({
         key: 'pension', amount: pensionSaving, deposit: deposit, short: L ? '연금저축·IRP' : 'Pension / IRP',
         title: L ? '연금저축·IRP에 ' + fmt(deposit) + '원 더 넣기' : 'Put ' + fmt(deposit) + ' KRW more into a pension / IRP',
-        desc: L
-          ? '올해 납입 <b>' + fmt(base.pension.total) + '원</b>, 900만원 한도 중 <b>' + fmt(roomPension) + '원</b>이 남았습니다. 공제율 <b>' + pct(base.pensionRate * (1 + RULES.localTax)) + '%</b>(지방소득세 포함). 12월 31일 입금분까지 2026년 귀속에 반영됩니다.'
-          : 'Paid so far <b>' + fmt(base.pension.total) + ' KRW</b>; <b>' + fmt(roomPension) + ' KRW</b> of the 9,000,000 limit is left. Credit rate <b>' + pct(base.pensionRate * (1 + RULES.localTax)) + '%</b> incl. local tax. Deposits by Dec 31 count for 2026.',
+        desc: (L
+          ? '올해 납입 <b>' + fmt(base.pension.total) + '원</b>, 900만원 한도 중 <b>' + fmt(roomPension) + '원</b>이 남았습니다. 공제율 <b>' + pct(pensionRateWithLocal) + '%</b>(지방소득세 포함). 12월 31일 입금분까지 2026년 귀속에 반영됩니다.'
+          : 'Paid so far <b>' + fmt(base.pension.total) + ' KRW</b>; <b>' + fmt(roomPension) + ' KRW</b> of the 9,000,000 limit is left. Credit rate <b>' + pct(pensionRateWithLocal) + '%</b> incl. local tax. Deposits by Dec 31 count for 2026.') + pensionCapNote,
         why: L
           ? '소득세법 제59조의3. 연금저축 600만원, IRP·DC 추가납입과 합쳐 900만원까지 세액공제. 중도해지하면 받은 공제액에 기타소득세 16.5%가 붙으니 3년 이상 묶어둘 돈으로 넣으세요.'
           : 'Income Tax Act §59-3. 6M KRW in pension savings, 9M KRW combined with IRP/DC. Early withdrawal is taxed at 16.5% on the credited amount.',
@@ -608,6 +622,13 @@
     var built = buildItems(s);
     var base = built.base;
     var items = built.items;
+
+    var badge = document.getElementById('sampleBadge');
+    if (badge) {
+      var isSample = s.gross === 48000000 && s.rent === 8400000 && s.cardCredit === 14500000 && s.pensionSavings === 2400000;
+      badge.textContent = isSample ? '예시 기준 (총급여 4,800만원)' : '내 입력 기준 계산';
+      badge.classList.toggle('is-user', !isSample);
+    }
 
     var total = items.reduce(function (sum, it) { return sum + (it.checked ? 0 : it.amount); }, 0);
     var totalEl = document.getElementById('totalSaving');
@@ -783,12 +804,7 @@
 
     var share = document.getElementById('btnShare');
     if (share) share.addEventListener('click', function () {
-      var s = state();
-      var q = Object.keys(s).map(function (k) {
-        var v = s[k];
-        return k + '=' + encodeURIComponent(typeof v === 'boolean' ? (v ? 1 : 0) : v);
-      }).join('&');
-      var url = location.origin + location.pathname + '?' + q;
+      var url = location.origin + location.pathname;
       var done = function () {
         var old = share.textContent;
         share.textContent = T.copyOk;
@@ -797,7 +813,6 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(done, function () { window.prompt(T.copyFail, url); });
       } else { window.prompt(T.copyFail, url); }
-      try { history.replaceState(null, '', url); } catch (e) {}
     });
 
     var print = document.getElementById('btnPrint');
