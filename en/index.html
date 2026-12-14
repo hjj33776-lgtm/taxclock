@@ -16,6 +16,19 @@
 <link rel="alternate" hreflang="en" href="https://tax.pickteller.com/en/">
 <link rel="alternate" hreflang="ko" href="../">
 <link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TaxClock",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "url": "https://tax.pickteller.com/en/",
+  "inLanguage": "en",
+  "description": "Free calculator for the Korean year-end tax settlement: how much income tax a resident employee can still save before 31 December 2026.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#calculator">Skip to calculator</a>
@@ -81,6 +94,16 @@
 </section>
 
 <section class="calc" id="calculator">
+  <div class="wrap">
+    <div class="howto">
+      <p class="howto-title">First time?</p>
+      <ol>
+        <li><span class="n">1</span><span>Put this year’s <b>December pay slip</b> in front of you — gross salary, card spending and pension payments are mostly on it.</span></li>
+        <li><span class="n">2</span><span>For any number you are unsure of, open <b>“Where do I find this?”</b> and follow the steps. Leaving a field at 0 is fine.</span></li>
+        <li><span class="n">3</span><span>Then work down <b>“What to do, in order of money”</b> — start with #1 and its “How to do it” steps.</span></li>
+      </ol>
+    </div>
+  </div>
   <div class="wrap calc-grid">
     <form class="panel inputs" id="calcForm" autocomplete="off">
       <div class="panel-head">
@@ -103,6 +126,15 @@
             <button type="button" data-gross="70000000">70M</button>
             <button type="button" data-gross="90000000">90M</button>
           </div>
+          <details class="where">
+            <summary>Where do I find my gross salary?</summary>
+            <ol>
+              <li>On your <b>December pay slip</b> or your year-end withholding receipt (근로소득 원천징수영수증), find the line “gross salary, excluding non-taxable pay”. HR can hand you the receipt.</li>
+              <li>If you do not have it, log in to <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">Hometax</a> → <b>MyHometax</b> → <b>지급명세서</b> to see what your employer reported. This year’s record appears next January, so last year’s figure is fine for now.</li>
+              <li>If you have neither, take your annual package and subtract the non-taxable part. A 200,000 KRW monthly meal allowance is 2,400,000 a year. Example: 50,000,000 package → <b>47,600,000</b>.</li>
+            </ol>
+            <p class="w-tip">Your package is not your gross salary. Bonuses and allowances count; only <b>non-taxable items</b> such as meal or car allowances are taken out.</p>
+          </details>
         </div>
         <div class="field-grid">
           <div class="field">
@@ -129,6 +161,16 @@
             <label class="check"><input type="checkbox" id="spouse"> <span>Spouse deduction (income ≤ 1,000,000 KRW)</span></label>
           </div>
         </div>
+        <details class="where">
+          <summary>Where do I check dependents and children?</summary>
+          <ol>
+            <li>Get a <b>resident registration certificate</b> (주민등록등본) from <a href="https://www.gov.kr" target="_blank" rel="noopener">Gov24</a> — it is free — and check who lives with you.</li>
+            <li>A dependent must earn <b>1,000,000 KRW or less a year</b> (gross salary 5,000,000 or less if the only income is employment). Parents and grandparents must be 60 or older, children 20 or under; there is no age limit for a dependent with a disability.</li>
+            <li>Only <b>one sibling</b> can claim a parent — check who already did.</li>
+            <li>“Children” means children aged 20 or under; “children on the tax credit” means only those <b>born in 2016 or earlier</b> (age 9+).</li>
+          </ol>
+          <p class="w-tip">A parent aged 70+ or with a disability adds <b>1,000,000 / 2,000,000 KRW</b> each. This calculator counts only the number of dependents, so mark it on your employer’s form.</p>
+        </details>
         <p class="note">For tax year 2026 the child credit starts at <b>age 9</b>; children born in 2017 are excluded until 2029.</p>
       </fieldset>
 
@@ -149,6 +191,16 @@
           </div>
         </div>
         <label class="check"><input type="checkbox" id="noHome" checked> <span>No home owned · lease address matches my residence registration</span></label>
+        <details class="where">
+          <summary>Where do I find my rent?</summary>
+          <ol>
+            <li>Check the address, monthly rent and term on your <b>lease</b>, and that the address matches your resident registration. If it does not, report the move (전입신고) on Gov24 first.</li>
+            <li>Add what you <b>actually paid from January to December</b>. In your bank app, filter transfers to the landlord’s account for 1 Jan – 31 Dec.</li>
+            <li>Rent paid in cash needs a <b>cash receipt</b> (현금영수증) or a bank transfer record.</li>
+            <li>Conditions: gross salary 80M KRW or less · <b>homeless household head</b> · home 85㎡ or less or standard value 400M KRW or less. If you are unsure about the homeless condition, ask HR to check the rent credit requirements.</li>
+          </ol>
+          <p class="w-tip">Rent paid in cash without a receipt cannot be claimed. Switch to bank transfer from now on.</p>
+        </details>
       </fieldset>
 
       <fieldset>
@@ -173,6 +225,15 @@
             <div class="input-wrap"><input id="cardCulture" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
           </div>
         </div>
+        <details class="where">
+          <summary>Where do I find my card spending?</summary>
+          <ol>
+            <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">Hometax</a> → <b>장려금·연말정산·기부금</b> → <b>연말정산간소화</b> → <b>소득·세액공제 자료 조회</b> → “신용카드”. This is what the card companies reported to the tax office, with all your cards combined.</li>
+            <li>December payments are not there yet. In each card app → usage history, set 1 Jan – 31 Dec and add the totals up.</li>
+            <li>Enter credit card / debit and cash receipts / traditional markets and transit / books, shows and sports in <b>separate fields</b> — the deduction rates are 15%, 30% and 40%.</li>
+            <li>Insurance, apartment maintenance, phone bills, gift cards and overseas payments are <b>excluded</b> even when paid by card — that is why the card app total looks bigger.</li>
+          </ol>
+        </details>
       </fieldset>
 
       <fieldset>
@@ -187,6 +248,16 @@
             <div class="input-wrap"><input id="pensionIrp" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
           </div>
         </div>
+        <details class="where">
+          <summary>Where do I find my pension deposits?</summary>
+          <ol>
+            <li>Open your <b>bank or broker app</b> → pension savings or IRP account → transaction history, and total the “personal contributions” from 1 Jan to 31 Dec.</li>
+            <li>Leave out what your employer paid into a DC or IRP plan — enter only <b>what you added yourself</b>.</li>
+            <li>Your <b>pension contribution certificate</b> (납입증명서) — from last year’s settlement or issued in January — shows the same figure.</li>
+            <li>No account yet? Open one in a bank or broker app <b>without visiting a branch</b>; it takes about 10 minutes. Up to 6,000,000 KRW in pension savings, 9,000,000 with an IRP.</li>
+          </ol>
+          <p class="w-tip">If the transfer arrives but is <b>not processed as a contribution</b>, it misses the credit. After transferring, check in the app that this year’s contribution amount went up.</p>
+        </details>
       </fieldset>
 
       <fieldset>
@@ -205,6 +276,15 @@
           <label for="medical">Medical spending <span class="hint">own + dependents, net of insurance payouts</span></label>
           <div class="input-wrap"><input id="medical" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
         </div>
+        <details class="where">
+          <summary>Where do I find donations and medical costs?</summary>
+          <ol>
+            <li>Most donations appear automatically in Hometax’s year-end settlement service (연말정산간소화). If one is missing, submit the receipt from the organisation to your employer.</li>
+            <li>Hometown-love donations (고향사랑기부금) are recorded automatically when you donate at <a href="https://www.ilovegohyang.go.kr" target="_blank" rel="noopener">ilovegohyang.go.kr</a>; the receipt is issued on Hometax.</li>
+            <li>Medical costs are listed under 의료비 in the same service. <b>Glasses and contact lenses (500,000 KRW per person), postnatal care centres and hearing aids</b> often miss the pre-filled data, so keep those card receipts.</li>
+            <li>Subtract what your private health insurance paid back.</li>
+          </ol>
+        </details>
       </fieldset>
     </form>
 
@@ -233,7 +313,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>What to do, in order of money</h2>
-      <p>Biggest amount first. Skip anything your employer has already settled.</p>
+      <p>Biggest amount first. Open <b>“Basis &amp; how to”</b> on any item for the 1-2-3 steps to do today.</p>
     </div>
     <div class="action-list" id="actionList"></div>
   </div>
@@ -330,6 +410,7 @@
     </nav>
   </div>
 </footer>
+<noscript><div class="noscript">This calculator needs JavaScript. Please turn it on in your browser.</div></noscript>
 <script src="../assets/app.js"></script>
 </body>
 </html>

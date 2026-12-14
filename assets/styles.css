@@ -140,6 +140,27 @@ html[lang^="en"] .input-wrap input{padding-right:56px}
 .note{font-size:11.5px;color:var(--muted-2);margin-top:12px;background:rgba(255,255,255,.03);border-left:2px solid rgba(242,200,121,.4);padding:8px 12px;border-radius:0 8px 8px 0}
 .note b{color:var(--muted)}
 
+/* beginner quick start + field-level "where to check" guides */
+.howto{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px;background:linear-gradient(180deg,rgba(242,200,121,.075),rgba(255,255,255,.022));border:1px solid rgba(242,200,121,.24);border-radius:16px;padding:15px 18px;margin-bottom:20px}
+.howto-title{font-size:12.5px;font-weight:800;color:var(--gold);letter-spacing:-0.01em;white-space:nowrap;padding-top:2px}
+.howto ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:1 1 620px;min-width:0}
+.howto li{display:flex;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.howto li b{color:var(--text);font-weight:650}
+.howto .n{flex:0 0 18px;height:18px;border-radius:50%;background:rgba(242,200,121,.16);border:1px solid rgba(242,200,121,.4);color:var(--gold);font-size:10.5px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.where{margin-top:10px;border:1px dashed rgba(242,200,121,.3);border-radius:12px;background:rgba(242,200,121,.045);padding:0 13px}
+.where summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;padding:9px 0;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:-0.015em}
+.where summary::-webkit-details-marker{display:none}
+.where summary::before{content:"?";flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:rgba(242,200,121,.2);border:1px solid rgba(242,200,121,.45);font-size:10px;font-weight:800;display:grid;place-items:center}
+.where summary::after{content:"＋";margin-left:auto;font-size:11px;color:var(--muted);font-weight:400}
+.where[open] summary::after{content:"－"}
+.where ol{list-style:none;margin:0;padding:0 0 6px;counter-reset:wstep;display:grid;gap:7px}
+.where li{counter-increment:wstep;position:relative;padding-left:21px;font-size:12px;color:var(--muted);line-height:1.62}
+.where li::before{content:counter(wstep);position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:4px;background:rgba(255,255,255,.07);color:var(--muted-2);font-size:9.5px;font-weight:800;display:grid;place-items:center}
+.where li b{color:var(--text);font-weight:650}
+.where li a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+.where .w-tip{margin:0 0 11px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.045);font-size:11.5px;color:var(--muted-2);line-height:1.6}
+.where .w-tip b{color:var(--gold);font-weight:650}
+
 /* result */
 .result{position:sticky;top:82px;background:linear-gradient(180deg,rgba(242,200,121,.10),rgba(255,255,255,.028) 42%,rgba(255,255,255,.02));border-color:rgba(242,200,121,.32);box-shadow:var(--shadow)}
 .res-eyebrow{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -182,6 +203,11 @@ html[lang^="en"] .input-wrap input{padding-right:56px}
 .a-why summary::after{content:none}
 .a-why[open] summary::before{content:"－"}
 .a-why p{margin-top:8px;line-height:1.65;padding:0;font-size:12.5px;color:var(--muted-2)}
+.a-why .why-label{margin-top:12px;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--gold)}
+.a-why ol.how{margin:7px 0 0;padding:0;list-style:none;counter-reset:howstep;display:grid;gap:6px}
+.a-why ol.how li{counter-increment:howstep;position:relative;padding-left:20px;font-size:12.5px;color:var(--muted-2);line-height:1.6}
+.a-why ol.how li::before{content:counter(howstep);position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:4px;background:rgba(242,200,121,.16);color:var(--gold);font-size:9.5px;font-weight:800;display:grid;place-items:center}
+.a-why ol.how li b{color:var(--muted);font-weight:650}
 .a-amount{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .a-amount b{display:block;font-size:19px;font-weight:800;letter-spacing:-0.03em;color:var(--gold)}
 .a-amount span{font-size:11px;color:var(--muted-2)}
@@ -254,6 +280,8 @@ details p b{color:var(--text)}
   .nav a:not(.lang-switch):nth-child(3),.nav a:not(.lang-switch):nth-child(4){display:none}
   .panel{padding:20px;border-radius:16px}
   .field-grid{grid-template-columns:1fr}
+  .howto{padding:14px}
+  .howto ol{grid-template-columns:1fr;flex-basis:100%;gap:9px}
   .action{grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px}
   .rank{width:44px;height:44px;border-radius:11px;font-size:11px}
   .a-amount{grid-column:1/-1;text-align:left;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);width:100%}
@@ -274,7 +302,7 @@ details p b{color:var(--text)}
   @page{margin:12mm}
   *,*::before,*::after{transition:none!important;animation:none!important}
   html,body{background:#fff!important;color:#111;background-image:none;font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .site-head,.hero,.hero-cta,.panel-tools,.chips,.res-actions,.site-foot,.calendar,.faq,.chart-section,.skip,.noscript,.res-sub .micro,.micro{display:none!important}
+  .site-head,.hero,.hero-cta,.panel-tools,.chips,.res-actions,.site-foot,.calendar,.faq,.chart-section,.skip,.noscript,.res-sub .micro,.micro,.howto,.where{display:none!important}
   .wrap,.wrap.narrow{width:100%}
   .calc{padding:0}
   .calc-grid{display:block}

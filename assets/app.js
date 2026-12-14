@@ -219,6 +219,152 @@
     }
   }[LANG];
 
+  /* ---------- 근거 및 따라하기: 아이템별 실행 순서 ---------- */
+  var STEPS = {
+    ko: {
+      rent: [
+        '회사에 낼 <b>임대차계약서 사본</b>을 준비합니다(주소·월세·임대인 이름이 보이게).',
+        '<b>월세 이체 내역</b>을 은행 앱에서 내려받거나 캡처합니다(1월~12월).',
+        '정부24에서 <b>주민등록등본</b>을 발급받습니다(세대주·주소 확인용).',
+        '회사 인사팀에 <b>‘소득·세액공제 신고서’</b>와 함께 제출합니다. 보통 1월 중순 마감이니 회사 공지를 확인하세요.',
+        '기한을 놓쳤다면 5월 종합소득세 기간에 <b>경정청구</b>로 돌려받을 수 있습니다.'
+      ],
+      'rent-none': [
+        '총급여 8,000만원을 넘으면 월세 세액공제 대상이 아닙니다. 이때는 카드·연금 항목으로 절세하세요.',
+        '무주택·주소 요건이 안 맞는다면 계약서 주소와 주민등록 주소를 맞춰 두세요. 내년 귀속부터 받을 수 있습니다.',
+        '요건 판단이 어려우면 회사 인사팀에 ‘월세 세액공제 요건’ 확인을 요청하세요.'
+      ],
+      pension: [
+        '연금저축·IRP 계좌가 없으면 은행·증권사 앱에서 <b>비대면으로 개설</b>합니다(신분증, 약 10분).',
+        '앱에서 계좌 선택 → <b>입금·이체</b>로 넣습니다. 연금저축 600만원, IRP와 합쳐 900만원까지입니다.',
+        '<b>12월 31일 15:30 이전</b>에 입금을 끝내세요. IRP는 오후 3시~4시 30분에 마감하는 곳이 많고 연금저축은 더 늦게까지 받지만 금융사마다 다릅니다. <b>12월 29일까지</b> 넣는 것이 안전합니다.',
+        '이체 후 앱에서 <b>‘올해 납입액’이 늘었는지</b> 확인하세요. 입금만 되고 납입 처리가 안 되면 공제에서 빠집니다.',
+        '1월에 납입증명서가 나오면 회사에 제출하거나, 홈택스 간소화에 반영됐는지 확인합니다.'
+      ],
+      'pension-full': [
+        '900만원 한도를 다 채웠으니 올해 더 넣어도 세액공제되지 않습니다.',
+        '내년 1월부터 새 한도(연금저축 600만 + IRP 합산 900만)가 다시 생깁니다.',
+        '3년 안에 중도해지하면 공제받은 세금에 기타소득세 16.5%가 붙으니 그대로 두세요.'
+      ],
+      'card-gap': [
+        '카드사 앱 → 이용내역에서 12월 결제 예정분까지 확인합니다.',
+        '문턱을 채우려고 <b>일부러 더 쓰지 마세요</b>. 문턱을 딱 맞춰 넘기면 초과분이 0원이라 공제도 0원입니다.',
+        '앞으로 쓸 돈을 <b>체크카드·현금영수증</b>(30%)으로 바꾸세요. 카드사 앱에서 체크카드를 바로 발급받을 수 있습니다.',
+        '대중교통·전통시장은 <b>40%</b>라 같은 돈으로 두 배 이상 공제됩니다.',
+        '12월 31일 결제분까지 이번 연도로 인정됩니다.'
+      ],
+      card: [
+        '문턱은 이미 넘었습니다. 남은 결제는 체크카드·현금영수증(30%)·대중교통·전통시장(40%)으로 쓰세요.',
+        '1월 연말정산 간소화에서 카드사별 금액이 빠지지 않았는지 확인합니다.',
+        '카드 한 장이 통째로 빠졌다면 그 카드사에서 <b>‘신용카드 사용금액 확인서’</b>를 받아 회사에 내면 됩니다.'
+      ],
+      child: [
+        '회사에 낼 <b>‘소득·세액공제 신고서’</b>에 자녀 이름·주민등록번호·관계를 적습니다.',
+        '2016년생 이전(만 9세 이상) 자녀만 자녀세액공제 칸에 표시합니다.',
+        '올해 태어난 자녀가 있으면 등본과 함께 내면 이번 정산에 반영됩니다.'
+      ],
+      medical: [
+        '홈택스 → <b>장려금·연말정산·기부금</b> → 연말정산간소화 → <b>의료비</b> 자료를 엽니다.',
+        '<b>안경·콘택트렌즈(1인 50만원), 산후조리원, 보청기, 보건소 진료비</b>는 간소화에 잘 안 잡히니 영수증을 직접 챙기세요.',
+        '실손보험으로 받은 돈은 빼고 금액을 넣습니다.',
+        '회사에 영수증과 함께 제출합니다.'
+      ],
+      donation: [
+        '홈택스 연말정산간소화에 기부금이 올라왔는지 확인합니다. 빠졌으면 기부금영수증을 회사에 냅니다.',
+        '고향사랑기부금은 <b>고향사랑e음</b>(ilovegohyang.go.kr) → 회원가입(휴대폰·금융인증서) → 로그인 → <b>기부하기</b> → 거주지 확인(내 주소지 지자체는 제외) → 자치단체·금액·답례품 선택 → 결제 순서로 진행합니다.',
+        '결제는 <b>12월 31일 이전</b>에 끝내야 올해 공제됩니다. 마이페이지 → 기부내역에서 확인하세요.',
+        '기부영수증은 홈택스에서 발급되고, 다음 연도 간소화에 자동 반영됩니다.'
+      ],
+      dependents: [
+        '정부24에서 주민등록등본을 발급해 가족 구성을 확인합니다.',
+        '부모님을 형제 중 누가 올렸는지 확인합니다(한 사람만 가능).',
+        '70세 이상·장애인 추가공제를 신고서에 표시합니다.',
+        '회사에 등본과 함께 제출합니다.'
+      ],
+      cheongyak: [
+        '청약저축 가입 은행 앱이나 지점에서 <b>무주택확인서</b>를 요청합니다.',
+        '다음 연도 <b>2월 말까지</b> 저축기관에 내야 소득공제됩니다.',
+        '납입액의 40%, 연 300만원까지 공제됩니다.'
+      ],
+      born2017: [
+        '자녀 기본공제(1명당 150만원)는 그대로 받으니 신고서에 자녀를 올리세요.',
+        '자녀세액공제는 2029년 귀속까지 없으니, 의료비·교육비 공제로 대신 줄이세요.',
+        '2030년 귀속부터 자녀세액공제 인원에 들어갑니다.'
+      ]
+    },
+    en: {
+      rent: [
+        'Prepare a copy of your <b>lease</b> (address, monthly rent and landlord visible).',
+        'Download or capture the <b>rent transfers</b> from your bank app (January–December).',
+        'Get a <b>resident registration certificate</b> from Gov24 (household head and address).',
+        'Hand them to HR with the <b>deduction form</b>. The usual deadline is mid-January — check your employer’s notice.',
+        'Missed it? File a <b>correction claim</b> (경정청구) during the May filing period.'
+      ],
+      'rent-none': [
+        'Above 80M KRW gross salary you are not eligible — use the card and pension items instead.',
+        'If the homeless or address condition fails, match your lease and resident registration; you can claim from next year.',
+        'Unsure? Ask HR to confirm the rent credit requirements.'
+      ],
+      pension: [
+        'No pension or IRP account? Open one in a bank or broker app — <b>no branch visit</b>, about 10 minutes.',
+        'In the app, pick the account and <b>deposit or transfer</b>. Up to 6,000,000 KRW in pension savings, 9,000,000 with an IRP.',
+        'Finish the deposit <b>before 15:30 on 31 December</b>. Many IRP accounts close at 3–4:30 pm and pension savings accept later, but each provider differs — <b>29 December</b> is the safe date.',
+        'After transferring, check in the app that <b>this year’s contribution went up</b>. Money that arrives without being processed as a contribution misses the credit.',
+        'In January, give the contribution certificate to your employer, or check it appears in Hometax’s pre-filled data.'
+      ],
+      'pension-full': [
+        'The 9,000,000 limit is full, so more deposits give no credit this year.',
+        'A fresh limit (6,000,000 pension savings, 9,000,000 with IRP) opens from January.',
+        'Withdrawing within three years adds 16.5% tax on what you claimed back, so leave it in.'
+      ],
+      'card-gap': [
+        'Check the card app for the payments due in December.',
+        'Do not <b>spend more just to cross the line</b> — crossing it exactly leaves no excess and no deduction.',
+        'Move the payments you already make to a <b>debit card or cash receipt</b> (30%). Card apps issue debit cards instantly.',
+        'Transit and traditional markets give <b>40%</b> — more than double per won.',
+        'Payments up to 31 December count for this year.'
+      ],
+      card: [
+        'The threshold is already passed. Use debit cards or cash receipts (30%) and transit or traditional markets (40%) for the rest.',
+        'In January, check that no card company is missing from the pre-filled data.',
+        'If a card is missing entirely, get a <b>card usage certificate</b> from that company and give it to your employer.'
+      ],
+      child: [
+        'Write each child’s name, resident number and relationship on the <b>deduction form</b> for your employer.',
+        'Tick the child credit only for children born in 2016 or earlier (age 9+).',
+        'A child born this year is included once you submit the family register copy.'
+      ],
+      medical: [
+        'Open Hometax → <b>장려금·연말정산·기부금</b> → 연말정산간소화 → <b>의료비</b>.',
+        '<b>Glasses and contacts (500,000 per person), postnatal care centres, hearing aids and public health centre fees</b> often miss the pre-filled data — keep those receipts.',
+        'Subtract what private health insurance paid back.',
+        'Submit the receipts to your employer.'
+      ],
+      donation: [
+        'Check the donation appears in Hometax’s pre-filled data; if not, give the receipt to your employer.',
+        'For a hometown donation: <b>ilovegohyang.go.kr</b> → sign up (mobile or financial certificate) → log in → <b>기부하기</b> → confirm your residence (you cannot donate to your own district) → pick district, amount and gift → pay.',
+        'Pay <b>before 31 December</b> for it to count this year. My page → donation history confirms it.',
+        'The receipt is issued on Hometax and appears automatically in next year’s pre-filled data.'
+      ],
+      dependents: [
+        'Get the family register copy from Gov24 and check who is in your household.',
+        'Check which sibling already claims your parents — only one can.',
+        'Mark the age-70 and disability add-ons on the form.',
+        'Submit it with the certificate to your employer.'
+      ],
+      cheongyak: [
+        'Ask your housing-savings bank (app or branch) for the <b>homeless-household certificate</b>.',
+        'Submit it to the bank <b>by the end of February</b> for the deduction.',
+        '40% of what you paid in, up to 3,000,000 KRW a year.'
+      ],
+      born2017: [
+        'The 1,500,000 basic deduction still applies — put the child on the form.',
+        'There is no child credit until tax year 2029; use medical and education credits instead.',
+        'The child joins the child credit from tax year 2030.'
+      ]
+    }
+  };
+
   /* ---------- 상태 ---------- */
   function num(id) {
     var el = document.getElementById(id);
@@ -296,6 +442,7 @@
       } else {
         items.push({
           key: 'rent', amount: 0, short: L ? '월세' : 'Rent',
+          variant: 'none',
           title: L ? '월세 세액공제 요건 확인' : 'Check your rent credit eligibility',
           desc: L
             ? (g > RULES.rent.grossCap
@@ -330,6 +477,7 @@
     } else {
       items.push({
         key: 'pension', amount: 0, short: L ? '연금저축·IRP' : 'Pension / IRP',
+        variant: 'full',
         title: L ? '연금계좌 900만원 한도를 모두 채웠습니다' : 'Pension limit fully used',
         desc: L ? '올해 납입 ' + fmt(base.pension.total) + '원으로 한도를 다 채웠습니다. 추가 납입은 세액공제가 되지 않습니다.' : 'You have filled the 9,000,000 KRW limit for this year.',
         why: L ? '소득세법 제59조의3.' : 'Income Tax Act §59-3.',
@@ -342,6 +490,7 @@
       var shiftRate = (RULES.card.debit - RULES.card.credit) * base.taxableBaseRate * (1 + RULES.localTax);
       items.push({
         key: 'card', amount: 0, short: L ? '카드 공제' : 'Card deduction',
+        variant: 'gap',
         title: L ? '카드 25% 문턱까지 ' + fmt(card.gap) + '원 — 결제 수단만 점검' : fmt(card.gap) + ' KRW short of the 25% threshold — check payment methods',
         desc: L
           ? '총급여의 25%(<b>' + fmt(card.threshold) + '원</b>)를 넘는 사용액부터 공제됩니다. 지금까지 <b>' + fmt(card.used) + '원</b> 사용. <b>문턱을 채우려고 소비를 늘리면 남는 게 없습니다.</b> 대신 앞으로 쓸 돈을 체크카드·현금영수증으로 바꾸면 결제액의 30%(신용카드 15%)가 소득공제되어, <b>결제 100만원당 약 ' + fmt(1000000 * shiftRate) + '원</b>이 줄어듭니다.'
@@ -445,7 +594,10 @@
       });
     }
 
-    items.forEach(function (it) { it.checked = !!dismissed[it.key]; });
+    items.forEach(function (it) {
+      it.checked = !!dismissed[it.key];
+      it.steps = (STEPS[LANG] || {})[it.key + (it.variant ? '-' + it.variant : '')] || null;
+    });
     items.sort(function (a, b) { return b.amount - a.amount; });
     return { base: base, card: card, items: items };
   }
@@ -517,7 +669,13 @@
           '<h3>' + it.title + '</h3>' +
           '<div class="a-tags">' + tags + '</div>' +
           '<p class="a-desc">' + it.desc + '</p>' +
-          '<details class="a-why"><summary>' + (LANG === 'ko' ? '근거 보기' : 'Basis') + '</summary><p>' + it.why + '</p></details>' +
+          '<details class="a-why"><summary>' + (LANG === 'ko' ? '근거 및 따라하기' : 'Basis & how to') + '</summary>' +
+            '<p>' + it.why + '</p>' +
+            (it.steps && it.steps.length
+              ? '<p class="why-label">' + (LANG === 'ko' ? '오늘 할 일' : 'DO THIS') + '</p>' +
+                '<ol class="how">' + it.steps.map(function (st) { return '<li>' + st + '</li>'; }).join('') + '</ol>'
+              : '') +
+          '</details>' +
         '</div>' +
         '<div class="a-amount">' +
           (it.amount > 0
