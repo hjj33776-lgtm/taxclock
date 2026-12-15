@@ -569,10 +569,19 @@ fieldset{border:0;border-top:1px solid var(--line);margin:24px 0 0;padding:20px 
 }
 
 
+
+
+
 /* ── 8종 패밀리 바(고유 마크) ── */
-.pf-family{grid-template-columns:repeat(8,minmax(0,1fr))}
 .pf-mark{flex:none;display:grid;place-items:center;line-height:0;border-radius:9px;overflow:hidden}
 .pf-txt i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.4px;letter-spacing:0}
+@media (min-width:721px){.pf-family{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:520px){
+  .pf-tool{padding:11px 10px;gap:8px}
+  .pf-mark svg{width:26px;height:26px}
+  .pf-txt b{font-size:12px}
+  .pf-txt i{font-size:9.6px}
+}
 
 /* ── 반응형 표: 600px 이하에서 카드형으로 ── */
 @media (max-width:600px){
