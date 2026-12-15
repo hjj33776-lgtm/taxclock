@@ -125,20 +125,31 @@
   function medicalCredit(s) {
     return Math.max(0, s.medical - s.gross * RULES.medical.floorRate) * RULES.medical.rate;
   }
-  function donationCredit(s) {
-    var general = s.donation <= RULES.donation.highFrom
+  /* 소득세법상 기부금(법정·지정) — 특별세액공제라서 표준세액공제를 대체한다 */
+  function generalDonationCredit(s) {
+    return s.donation <= RULES.donation.highFrom
       ? s.donation * RULES.donation.rate
       : RULES.donation.highFrom * RULES.donation.rate + (s.donation - RULES.donation.highFrom) * RULES.donation.highRate;
-    // 고향사랑기부금: 10만원 이하 100/110, 10만원 초과~200만원 40%, 200만원 초과 15%
+  }
+  /* 고향사랑기부금(조세특례제한법 제58조) — 별도 규정이라 표준세액공제와 함께 받을 수 있다.
+     10만원 이하 100/110, 10만원 초과~200만원 40%, 200만원 초과 15% */
+  function hometownCredit(s) {
     var h = Math.max(0, s.hometown);
     var tier1 = Math.min(h, RULES.donation.hometownLow);
     var tier2 = Math.min(Math.max(0, h - RULES.donation.hometownLow), RULES.donation.hometownFirst - RULES.donation.hometownLow);
     var tier3 = Math.max(0, h - RULES.donation.hometownFirst);
-    var home = tier1 * (100 / 110) + tier2 * RULES.donation.hometownRate + tier3 * RULES.donation.rate;
-    return general + home;
+    return tier1 * (100 / 110) + tier2 * RULES.donation.hometownRate + tier3 * RULES.donation.rate;
+  }
+  function donationCredit(s) {
+    return generalDonationCredit(s) + hometownCredit(s);
   }
 
-  /* 총 결정세액 (국세). local=false */
+  /* 총 결정세액 (국세). local=false
+     표준세액공제 13만원은 특별소득공제(건강보험료·고용보험료·주택자금)와
+     특별세액공제(월세·의료비·기부금)를 신청하지 않은 경우에만 받을 수 있다
+     (소득세법 제59조의4⑨, 국세청 연말정산 안내). 그래서 두 경로를 모두 계산해
+     세금이 적게 나오는 쪽을 쓴다. 국민연금(제51조)·근로소득·자녀·연금계좌
+     세액공제는 표준세액공제와 함께 받을 수 있어 두 경로 모두에 들어간다. */
   function decisionTax(s, overrides) {
     var o = overrides || {};
     var g = s.gross;
@@ -152,28 +163,47 @@
     var healthEmp = g * 0.049674;                            // 건강 3.595 + 장기요양 0.4724 + 고용 0.9
     var cardDeduction = (o.cardDeduction !== undefined ? o.cardDeduction : cardCalc(s).deduction);
 
-    var taxableBase = Math.max(0, laborIncome - basicTotal - nationalPension - healthEmp - cardDeduction);
-    var grossTax = taxOf(taxableBase);
+    var baseNoHealth = Math.max(0, laborIncome - basicTotal - nationalPension - cardDeduction);
 
     var childCredit = RULES.childCredit(Math.min(s.childEligible, s.children));
     var specialSum = (o.rentCredit !== undefined ? o.rentCredit : rentCredit(s))
       + (o.medicalCredit !== undefined ? o.medicalCredit : medicalCredit(s))
-      + (o.donationCredit !== undefined ? o.donationCredit : donationCredit(s));
-    var specialCredit = specialSum >= RULES.standardCredit ? specialSum : RULES.standardCredit;
-
+      + (o.donationCredit !== undefined ? o.donationCredit : generalDonationCredit(s));
+    var homeCredit = (o.hometownCredit !== undefined ? o.hometownCredit : hometownCredit(s));
     var pensionCredit = pension.total * pensionRate(g);
 
-    var avail = grossTax;
-    var earned = Math.min(earnedTaxCredit(grossTax, g), avail); avail -= earned;
-    var child = Math.min(childCredit, avail); avail -= child;
-    var special = Math.min(specialCredit, avail); avail -= special;
-    var pen = Math.min(pensionCredit, avail); avail -= pen;
+    /* 차감 순서: 근로소득 → 자녀 → (특별세액공제 또는 표준세액공제) → 고향사랑기부금 → 연금계좌.
+       소득세법 제61조③에 따라 한도를 넘는 공제는 없는 것으로 보며, 연금계좌세액공제를 마지막에 둔다. */
+    function applyCredits(grossTax, special, home) {
+      var avail = grossTax;
+      var earned = Math.min(earnedTaxCredit(grossTax, g), avail); avail -= earned;
+      var child = Math.min(childCredit, avail); avail -= child;
+      var sp = Math.min(special, avail); avail -= sp;
+      var hm = Math.min(home, avail); avail -= hm;
+      var pen = Math.min(pensionCredit, avail); avail -= pen;
+      return { grossTax: grossTax, earned: earned, child: child, special: sp, home: hm, pension: pen,
+        decision: Math.max(0, avail), room: Math.max(0, grossTax - earned - child - sp - hm) };
+    }
+
+    /* A안: 표준세액공제 13만원 (건강보험료 소득공제·특별세액공제 포기) */
+    var resStd = applyCredits(taxOf(baseNoHealth), RULES.standardCredit, homeCredit);
+    /* B안: 건강보험료 특별소득공제 + 특별세액공제 (표준세액공제 없음) */
+    var baseHealth = Math.max(0, baseNoHealth - healthEmp);
+    var resHealth = applyCredits(taxOf(baseHealth), specialSum, homeCredit);
+
+    var useHealth = resHealth.decision < resStd.decision;
+    var chosen = useHealth ? resHealth : resStd;
+    var taxableBase = useHealth ? baseHealth : baseNoHealth;
 
     return {
       taxableBase: taxableBase, taxableBaseRate: marginalRate(taxableBase),
-      grossTax: grossTax, earned: earned, child: child, special: special, pension: pen,
-      decision: Math.max(0, avail),
-      roomBeforePension: Math.max(0, grossTax - earned - child - special),
+      grossTax: chosen.grossTax, earned: chosen.earned, child: chosen.child,
+      special: chosen.special, homeCreditApplied: chosen.home, pension: chosen.pension,
+      decision: chosen.decision,
+      roomBeforePension: chosen.room,
+      standardCredit: useHealth ? 0 : RULES.standardCredit,
+      healthDeducted: useHealth ? healthEmp : 0,
+      healthPath: useHealth ? 'health+special' : 'standard',
       pension: pension, pensionRate: pensionRate(g), pensionCredit: pensionCredit,
       childCredit: childCredit, specialSum: specialSum, cardDeduction: cardDeduction
     };
@@ -439,19 +469,11 @@
       if (rentC > 0) {
         var rRate = g <= RULES.rent.threshold ? RULES.rent.rateLow : RULES.rent.rateHigh;
         var rawRentWithLocal = won(rentC * (1 + RULES.localTax));
-        var otherSpecial = medicalCredit(s) + donationCredit(s);
-        var stdDiff = otherSpecial < RULES.standardCredit ? won((RULES.standardCredit - otherSpecial) * (1 + RULES.localTax)) : 0;
         var rentCapNote = '';
         if (rentSaving < rawRentWithLocal) {
-          if (stdDiff > 0 && Math.abs((rawRentWithLocal - stdDiff) - rentSaving) <= 20) {
-            rentCapNote = L
-              ? ' <b>※</b> 단순 계산(' + fmt(rawRentWithLocal) + '원)보다 ' + fmt(stdDiff) + '원 적은 이유는 특별세액공제 적용 시 기본 표준세액공제(지방세 포함 143,000원)를 대체하기 때문입니다.'
-              : ' <b>Note:</b> ' + fmt(stdDiff) + ' KRW less than the raw calculation because claiming special credits replaces the standard credit (143,000 KRW incl. local tax).';
-          } else {
-            rentCapNote = L
-              ? ' <b>※</b> 단순 계산(' + fmt(rawRentWithLocal) + '원)보다 적은 이유는 표준세액공제 대체 또는 현재 예상 결정세액 한도 때문입니다.'
-              : ' <b>Note:</b> Lower than the raw calculation due to standard credit replacement or your remaining estimated income tax.';
-          }
+          rentCapNote = L
+            ? ' <b>※</b> 표준세액공제 13만원과 월세·의료비·기부금 세액공제는 <b>함께 받을 수 없습니다</b>. 그래서 단순 계산(' + fmt(rawRentWithLocal) + '원) 대신, 표준세액공제를 포기하고 월세 세액공제를 받을 때 실제로 줄어드는 금액을 표시했습니다(낼 세금이 모자란 경우도 같이 반영).'
+            : ' <b>Note:</b> the 130,000 KRW standard credit and the rent/medical/donation credits cannot be claimed together, so this shows the real reduction when you give up the standard credit (a shortage of tax to offset is applied the same way).';
         }
         items.push({
           key: 'rent', amount: rentSaving, short: L ? '월세 세액공제' : 'Rent credit',
