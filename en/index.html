@@ -15,11 +15,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#070B14">
+<meta name="theme-color" content="#F5F2EA">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="alternate" hreflang="en" href="https://tax.pickteller.com/en/">
 <link rel="alternate" hreflang="ko" href="../">
-<link rel="stylesheet" href="../assets/styles.css?v=20261215c">
+<link rel="stylesheet" href="../assets/styles.css?v=20261215d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,15 +40,15 @@
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="./" aria-label="TaxClock home">
-            <svg class="brand-mark" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true" focusable="false">
-        <defs><linearGradient id="tcMarkEn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2436"/><stop offset="1" stop-color="#070B14"/></linearGradient></defs>
+      <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="tcMarkEn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17324F"/><stop offset="1" stop-color="#081422"/></linearGradient></defs>
         <rect width="40" height="40" rx="11" fill="url(#tcMarkEn)"/>
-        <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.5" fill="none" stroke="#F2C879" stroke-opacity=".28" stroke-width="1.2"/>
+        <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.5" fill="none" stroke="#F2C879" stroke-opacity=".34" stroke-width="1.2"/>
         <circle cx="20" cy="21" r="9.6" fill="none" stroke="#F2C879" stroke-width="2.2"/>
         <path d="M20 15.4V21l4.2 2.6" fill="none" stroke="#F2C879" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M28.4 9.2v4.6M26.1 11.5h4.6" fill="none" stroke="#FCE7B6" stroke-width="1.9" stroke-linecap="round"/>
       </svg>
-      <span class="brand-txt"><span class="brand-name">TaxClock</span><span class="brand-en">KOREA</span></span>
+      <span class="brand-txt"><span class="brand-name">TaxClock</span><span class="brand-en">Korea</span></span>
     </a>
     <nav class="nav">
       <a href="#calculator">Calculate</a>
@@ -57,6 +57,10 @@
       <a href="#faq">FAQ</a>
       <a class="lang-switch" href="../" hreflang="ko" lang="ko">한국어</a>
     </nav>
+    <div class="head-cta">
+      <span class="head-trust"><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M3.2 8.4 6.3 11.5 12.8 4.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>0 server uploads</span>
+      <a class="btn primary" href="#calculator">Calculate my saving</a>
+    </div>
   </div>
 </header>
 
@@ -95,24 +99,59 @@
       <p class="micro">No sign-in · no resident registration or bank numbers · everything is calculated inside your browser</p>
     </div>
 
-    <div class="hero-card" aria-hidden="true">
-      <div class="hc-top">
-        <span class="hc-tag">Nothing after Dec 31 can be undone</span>
-        <span class="hc-dday" data-dday="2026-12-31">D-17</span>
+    <div class="hero-dash" aria-hidden="true">
+      <div class="dash">
+        <div class="dash-top">
+          <span class="dash-tag"><i></i>2026 · resident employee</span>
+          <span class="dash-dday" data-dday="2026-12-31">D-17</span>
+        </div>
+        <p class="dash-label">Tax still savable before Dec 31</p>
+        <p class="dash-amount"><b>2,093,130</b><span>KRW</span></p>
+        <ul class="dash-rows">
+          <li>
+            <span class="dl"><b>Pension · IRP</b><small>9M cap · 13.2–16.5% of deposits</small></span>
+            <span class="amt">1,570,800 KRW</span>
+            <span class="track"><i style="width:100%"></i></span>
+          </li>
+          <li>
+            <span class="dl"><b>Card spending</b><small>25% of salary threshold · fixed by December</small></span>
+            <span class="amt">344,850 KRW</span>
+            <span class="track"><i style="width:22%"></i></span>
+          </li>
+          <li>
+            <span class="dl"><b>Rent · donations</b><small>only with the lease and receipts</small></span>
+            <span class="amt">177,480 KRW</span>
+            <span class="track"><i style="width:11%"></i></span>
+          </li>
+        </ul>
+        <div class="dash-foot"><span>Example: 48M gross salary</span><span>incl. 10% local tax</span></div>
       </div>
-      <p class="hc-label">Items that only count this year</p>
-      <ul class="hc-list">
-        <li><b>Pension · IRP</b><span>up to 9M KRW credited · 13.2–16.5% of deposits</span></li>
-        <li><b>Card spending</b><span>25% of salary threshold · fixed by December payments</span></li>
-        <li><b>Rent · donations</b><span>only with the lease and receipts</span></li>
+    </div>
+  </div>
+
+  <div class="trust-strip">
+    <div class="wrap" style="padding:0">
+      <ul>
+        <li><i><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Tax year 2026</b><small>rules checked 15 Dec</small></span></li>
+        <li><i><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.6V12l3.2 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></i><span><b>Three minutes</b><small>with your December pay slip</small></span></li>
+        <li><i><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3.6 5 6.4v5.4c0 4 3 7 7 8.2 4-1.2 7-4.2 7-8.2V6.4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></i><span><b>0 server uploads</b><small>no ID or bank numbers</small></span></li>
+        <li><i><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 4.4h9.4l3 3v12.2H6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 11h6M9 14.4h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></i><span><b>Sources shown</b><small>NTS Q&amp;A and statutes</small></span></li>
       </ul>
-      <p class="hc-foot">Example (48M gross): <b style="color:var(--gold)">1,950,130 KRW</b> still savable</p>
     </div>
   </div>
 </section>
 
 <section class="calc" id="calculator">
   <div class="wrap">
+    <div class="calc-head">
+      <div>
+        <p class="calc-eyebrow">Workspace</p>
+        <h2>Your numbers</h2>
+        <p>Five blocks on the left; the saving appears on the right as you type. Leaving a field at 0 is fine.</p>
+      </div>
+      <span class="calc-badge">Everything stays in this browser</span>
+    </div>
+
     <div class="howto">
       <p class="howto-title">First time?</p>
       <ol>
@@ -122,242 +161,264 @@
       </ol>
     </div>
   </div>
-  <div class="wrap calc-grid">
-    <form class="panel inputs" id="calcForm" autocomplete="off">
-      <div class="panel-head">
-        <h2>Your numbers</h2>
-        <div class="panel-tools">
-          <button type="button" class="mini" id="btnSample">Fill example</button>
-          <button type="button" class="mini" id="btnReset">Reset</button>
-        </div>
-      </div>
 
-      <div class="quick-fill" id="quickFillBox">
-        <div class="qf-grid">
-          <label class="qf-btn" for="pdfUploadInput" id="pdfDropZone">
-            <span class="qf-icon">📄</span>
-            <span class="qf-text">
-              <strong>Auto-fill from Hometax PDF</strong>
-              <small>1-sec local parse (0 server upload)</small>
-            </span>
-            <input type="file" id="pdfUploadInput" accept="application/pdf,.pdf" style="display:none">
-          </label>
-          <button type="button" class="qf-btn" id="btnAvgFill">
-            <span class="qf-icon">📊</span>
-            <span class="qf-text">
-              <strong>Fill with Salary Average</strong>
-              <small>NTS national average for your income</small>
-            </span>
-          </button>
+  <div class="wrap">
+    <div class="layout">
+      <aside class="rail" aria-label="Steps">
+        <ul class="rail-nav">
+          <li><a href="#sec-income"><span>01</span><b>Income</b></a></li>
+          <li><a href="#sec-home"><span>02</span><b>Home · rent</b></a></li>
+          <li><a href="#sec-card"><span>03</span><b>Cards</b></a></li>
+          <li><a href="#sec-pension"><span>04</span><b>Pension</b></a></li>
+          <li><a href="#sec-give"><span>05</span><b>Donations</b></a></li>
+          <li><a href="#actions"><span>→</span><b>To-do list</b></a></li>
+        </ul>
+        <div class="rail-card">
+          <h3>The promise</h3>
+          <p>No login, no storage, no upload. <b>Close the tab and the numbers are gone</b> — print the PDF if you want to keep them.</p>
         </div>
-        <div class="qf-pw" id="pdfPwBox">
-          <input type="password" id="pdfPwInput" aria-label="Hometax PDF password" placeholder="PDF password (YYMMDD e.g. 920217)" autocomplete="off">
-          <button type="button" id="pdfPwBtn">Unlock</button>
-        </div>
-        <div class="qf-status" id="qfStatus" role="status" aria-live="polite"></div>
-      </div>
+      </aside>
 
-      <fieldset>
-        <div class="legend"><span class="step">01</span> Income</div>
-        <div class="field">
-          <label for="gross">Gross salary <span class="hint">total pay, not the annual package</span></label>
-          <div class="input-wrap"><input id="gross" type="text" inputmode="numeric" value="48,000,000" data-money><span class="unit">KRW</span></div>
-          <div class="chips" role="group" aria-label="Quick salary">
-            <button type="button" data-gross="36000000">36M</button>
-            <button type="button" data-gross="48000000">48M</button>
-            <button type="button" data-gross="55000000">55M</button>
-            <button type="button" data-gross="70000000">70M</button>
-            <button type="button" data-gross="90000000">90M</button>
+      <form class="panel inputs" id="calcForm" autocomplete="off">
+        <div class="panel-head">
+          <h2>Your numbers</h2>
+          <div class="panel-tools">
+            <button type="button" class="mini" id="btnSample">Fill example</button>
+            <button type="button" class="mini" id="btnReset">Reset</button>
+          </div>
+        </div>
+
+        <div class="quick-fill" id="quickFillBox">
+          <div class="qf-grid">
+            <label class="qf-btn" for="pdfUploadInput" id="pdfDropZone">
+              <span class="qf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6.6 3.4h7l3.8 3.8v13.4H6.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.2 3.7v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.6 12.4h5.2M9.6 15.6h3.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <span class="qf-text">
+                <strong>Auto-fill from Hometax PDF</strong>
+                <small>1-sec local parse (0 server upload)</small>
+              </span>
+              <input type="file" id="pdfUploadInput" accept="application/pdf,.pdf" style="display:none">
+            </label>
+            <button type="button" class="qf-btn" id="btnAvgFill">
+              <span class="qf-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4.6 19.4h14.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 16.6V10M12 16.6V6.2M16 16.6v-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <span class="qf-text">
+                <strong>Fill with Salary Average</strong>
+                <small>NTS national average for your income</small>
+              </span>
+            </button>
+          </div>
+          <div class="qf-pw" id="pdfPwBox">
+            <input type="password" id="pdfPwInput" aria-label="Hometax PDF password" placeholder="PDF password (YYMMDD e.g. 920217)" autocomplete="off">
+            <button type="button" id="pdfPwBtn">Unlock</button>
+          </div>
+          <div class="qf-status" id="qfStatus" role="status" aria-live="polite"></div>
+        </div>
+
+        <fieldset id="sec-income">
+          <div class="legend"><span class="step">01</span> Income</div>
+          <div class="field">
+            <label for="gross">Gross salary <span class="hint">total pay, not the annual package</span></label>
+            <div class="input-wrap"><input id="gross" type="text" inputmode="numeric" value="48,000,000" data-money><span class="unit">KRW</span></div>
+            <div class="chips" role="group" aria-label="Quick salary">
+              <button type="button" data-gross="36000000">36M</button>
+              <button type="button" data-gross="48000000">48M</button>
+              <button type="button" data-gross="55000000">55M</button>
+              <button type="button" data-gross="70000000">70M</button>
+              <button type="button" data-gross="90000000">90M</button>
+            </div>
+            <details class="where">
+              <summary>Where do I find my gross salary?</summary>
+              <ol>
+                <li>On your <b>December pay slip</b> or your year-end withholding receipt (근로소득 원천징수영수증), find the line “gross salary, excluding non-taxable pay”. HR can hand you the receipt.</li>
+                <li>If you do not have it, log in to <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">Hometax</a> → <b>MyHometax</b> → <b>지급명세서</b> to see what your employer reported. This year’s record appears next January, so last year’s figure is fine for now.</li>
+                <li>If you have neither, take your annual package and subtract the non-taxable part. A 200,000 KRW monthly meal allowance is 2,400,000 a year. Example: 50,000,000 package → <b>47,600,000</b>.</li>
+              </ol>
+              <p class="w-tip">Your package is not your gross salary. Bonuses and allowances count; only <b>non-taxable items</b> such as meal or car allowances are taken out.</p>
+            </details>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="dependents">Other dependents <span class="hint">excl. self, spouse, children</span></label>
+              <select id="dependents">
+                <option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="children">Children <span class="hint">under 20, income-tested</span></label>
+              <select id="children">
+                <option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="childEligible">Children on the tax credit <span class="hint">born 2016 or earlier</span></label>
+              <select id="childEligible">
+                <option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option>
+              </select>
+            </div>
+            <div class="field check-field">
+              <label class="check"><input type="checkbox" id="spouse"> <span>Spouse deduction (income ≤ 1,000,000 KRW)</span></label>
+            </div>
           </div>
           <details class="where">
-            <summary>Where do I find my gross salary?</summary>
+            <summary>Where do I check dependents and children?</summary>
             <ol>
-              <li>On your <b>December pay slip</b> or your year-end withholding receipt (근로소득 원천징수영수증), find the line “gross salary, excluding non-taxable pay”. HR can hand you the receipt.</li>
-              <li>If you do not have it, log in to <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">Hometax</a> → <b>MyHometax</b> → <b>지급명세서</b> to see what your employer reported. This year’s record appears next January, so last year’s figure is fine for now.</li>
-              <li>If you have neither, take your annual package and subtract the non-taxable part. A 200,000 KRW monthly meal allowance is 2,400,000 a year. Example: 50,000,000 package → <b>47,600,000</b>.</li>
+              <li>Get a <b>resident registration certificate</b> (주민등록등본) from <a href="https://www.gov.kr" target="_blank" rel="noopener">Gov24</a> — it is free — and check who lives with you.</li>
+              <li>A dependent must earn <b>1,000,000 KRW or less a year</b> (gross salary 5,000,000 or less if the only income is employment). Parents and grandparents must be 60 or older, children 20 or under; there is no age limit for a dependent with a disability.</li>
+              <li>Only <b>one sibling</b> can claim a parent — check who already did.</li>
+              <li>“Children” means children aged 20 or under; “children on the tax credit” means only those <b>born in 2016 or earlier</b> (age 9+).</li>
             </ol>
-            <p class="w-tip">Your package is not your gross salary. Bonuses and allowances count; only <b>non-taxable items</b> such as meal or car allowances are taken out.</p>
+            <p class="w-tip">A parent aged 70+ or with a disability adds <b>1,000,000 / 2,000,000 KRW</b> each. This calculator counts only the number of dependents, so mark it on your employer’s form.</p>
           </details>
-        </div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="dependents">Other dependents <span class="hint">excl. self, spouse, children</span></label>
-            <select id="dependents">
-              <option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="children">Children <span class="hint">under 20, income-tested</span></label>
-            <select id="children">
-              <option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4+</option>
-            </select>
-          </div>
-        </div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="childEligible">Children on the tax credit <span class="hint">born 2016 or earlier</span></label>
-            <select id="childEligible">
-              <option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3+</option>
-            </select>
-          </div>
-          <div class="field check-field">
-            <label class="check"><input type="checkbox" id="spouse"> <span>Spouse deduction (income ≤ 1,000,000 KRW)</span></label>
-          </div>
-        </div>
-        <details class="where">
-          <summary>Where do I check dependents and children?</summary>
-          <ol>
-            <li>Get a <b>resident registration certificate</b> (주민등록등본) from <a href="https://www.gov.kr" target="_blank" rel="noopener">Gov24</a> — it is free — and check who lives with you.</li>
-            <li>A dependent must earn <b>1,000,000 KRW or less a year</b> (gross salary 5,000,000 or less if the only income is employment). Parents and grandparents must be 60 or older, children 20 or under; there is no age limit for a dependent with a disability.</li>
-            <li>Only <b>one sibling</b> can claim a parent — check who already did.</li>
-            <li>“Children” means children aged 20 or under; “children on the tax credit” means only those <b>born in 2016 or earlier</b> (age 9+).</li>
-          </ol>
-          <p class="w-tip">A parent aged 70+ or with a disability adds <b>1,000,000 / 2,000,000 KRW</b> each. This calculator counts only the number of dependents, so mark it on your employer’s form.</p>
-        </details>
-        <p class="note">For tax year 2026 the child credit starts at <b>age 9</b>; children born in 2017 are excluded until 2029.</p>
-      </fieldset>
+          <p class="note">For tax year 2026 the child credit starts at <b>age 9</b>; children born in 2017 are excluded until 2029.</p>
+        </fieldset>
 
-      <fieldset>
-        <div class="legend"><span class="step">02</span> Home · rent</div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="housing">Housing</label>
-            <select id="housing">
-              <option value="rent">Monthly rent</option>
-              <option value="jeonse">Jeonse (deposit)</option>
-              <option value="own">Owned · other</option>
-            </select>
+        <fieldset id="sec-home">
+          <div class="legend"><span class="step">02</span> Home · rent</div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="housing">Housing</label>
+              <select id="housing">
+                <option value="rent">Monthly rent</option>
+                <option value="jeonse">Jeonse (deposit)</option>
+                <option value="own">Owned · other</option>
+              </select>
+            </div>
+            <div class="field" id="rentField">
+              <label for="rent">Rent paid this year <span class="hint">12 months</span></label>
+              <div class="input-wrap"><input id="rent" type="text" inputmode="numeric" value="8,400,000" data-money><span class="unit">KRW</span></div>
+            </div>
           </div>
-          <div class="field" id="rentField">
-            <label for="rent">Rent paid this year <span class="hint">12 months</span></label>
-            <div class="input-wrap"><input id="rent" type="text" inputmode="numeric" value="8,400,000" data-money><span class="unit">KRW</span></div>
-          </div>
-        </div>
-        <label class="check"><input type="checkbox" id="noHome" checked> <span>No home owned · lease address matches my residence registration</span></label>
-        <label class="check"><input type="checkbox" id="homeOk" checked> <span>Home is 85 m² or smaller, or officially valued at 400 million KRW or less <span class="hint">(above both, no rent credit)</span></span></label>
-        <details class="where">
-          <summary>Where do I find my rent?</summary>
-          <ol>
-            <li>Check the address, monthly rent and term on your <b>lease</b>, and that the address matches your resident registration. If it does not, report the move (전입신고) on Gov24 first.</li>
-            <li>Add what you <b>actually paid from January to December</b>. In your bank app, filter transfers to the landlord’s account for 1 Jan – 31 Dec.</li>
-            <li>Rent paid in cash needs a <b>cash receipt</b> (현금영수증) or a bank transfer record.</li>
-            <li>Conditions: gross salary 80M KRW or less · <b>homeless household head</b> · home 85㎡ or less or standard value 400M KRW or less. If you are unsure about the homeless condition, ask HR to check the rent credit requirements.</li>
-          </ol>
-          <p class="w-tip">Rent paid in cash without a receipt cannot be claimed. Switch to bank transfer from now on.</p>
-        </details>
-      </fieldset>
+          <label class="check"><input type="checkbox" id="noHome" checked> <span>No home owned · lease address matches my residence registration</span></label>
+          <label class="check"><input type="checkbox" id="homeOk" checked> <span>Home is 85 m² or smaller, or officially valued at 400 million KRW or less <span class="hint">(above both, no rent credit)</span></span></label>
+          <details class="where">
+            <summary>Where do I find my rent?</summary>
+            <ol>
+              <li>Check the address, monthly rent and term on your <b>lease</b>, and that the address matches your resident registration. If it does not, report the move (전입신고) on Gov24 first.</li>
+              <li>Add what you <b>actually paid from January to December</b>. In your bank app, filter transfers to the landlord’s account for 1 Jan – 31 Dec.</li>
+              <li>Rent paid in cash needs a <b>cash receipt</b> (현금영수증) or a bank transfer record.</li>
+              <li>Conditions: gross salary 80M KRW or less · <b>homeless household head</b> · home 85㎡ or less or standard value 400M KRW or less. If you are unsure about the homeless condition, ask HR to check the rent credit requirements.</li>
+            </ol>
+            <p class="w-tip">Rent paid in cash without a receipt cannot be claimed. Switch to bank transfer from now on.</p>
+          </details>
+        </fieldset>
 
-      <fieldset>
-        <div class="legend"><span class="step">03</span> Card spending <span class="legend-sub">Jan–Dec total</span></div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="cardCredit">Credit card</label>
-            <div class="input-wrap"><input id="cardCredit" type="text" inputmode="numeric" value="14,000,000" data-money><span class="unit">KRW</span></div>
+        <fieldset id="sec-card">
+          <div class="legend"><span class="step">03</span> Card spending <span class="legend-sub">Jan–Dec total</span></div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="cardCredit">Credit card</label>
+              <div class="input-wrap"><input id="cardCredit" type="text" inputmode="numeric" value="14,000,000" data-money><span class="unit">KRW</span></div>
+            </div>
+            <div class="field">
+              <label for="cardDebit">Debit card · cash receipts</label>
+              <div class="input-wrap"><input id="cardDebit" type="text" inputmode="numeric" value="5,000,000" data-money><span class="unit">KRW</span></div>
+            </div>
           </div>
-          <div class="field">
-            <label for="cardDebit">Debit card · cash receipts</label>
-            <div class="input-wrap"><input id="cardDebit" type="text" inputmode="numeric" value="5,000,000" data-money><span class="unit">KRW</span></div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="cardMarket">Traditional markets · transit</label>
+              <div class="input-wrap"><input id="cardMarket" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
+            </div>
+            <div class="field">
+              <label for="cardCulture">Books · shows · sports</label>
+              <div class="input-wrap"><input id="cardCulture" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
+            </div>
           </div>
-        </div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="cardMarket">Traditional markets · transit</label>
-            <div class="input-wrap"><input id="cardMarket" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
-          </div>
-          <div class="field">
-            <label for="cardCulture">Books · shows · sports</label>
-            <div class="input-wrap"><input id="cardCulture" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
-          </div>
-        </div>
-        <details class="where">
-          <summary>Where do I find my card spending?</summary>
-          <ol>
-            <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">Hometax</a> → <b>장려금·연말정산·기부금</b> → <b>연말정산간소화</b> → <b>소득·세액공제 자료 조회</b> → “신용카드”. This is what the card companies reported to the tax office, with all your cards combined.</li>
-            <li>December payments are not there yet. In each card app → usage history, set 1 Jan – 31 Dec and add the totals up.</li>
-            <li>Enter credit card / debit and cash receipts / traditional markets and transit / books, shows and sports in <b>separate fields</b> — the deduction rates are 15%, 30% and 40%.</li>
-            <li>Insurance, apartment maintenance, phone bills, gift cards and overseas payments are <b>excluded</b> even when paid by card — that is why the card app total looks bigger.</li>
-          </ol>
-        </details>
-      </fieldset>
+          <details class="where">
+            <summary>Where do I find my card spending?</summary>
+            <ol>
+              <li><a href="https://www.hometax.go.kr" target="_blank" rel="noopener">Hometax</a> → <b>장려금·연말정산·기부금</b> → <b>연말정산간소화</b> → <b>소득·세액공제 자료 조회</b> → “신용카드”. This is what the card companies reported to the tax office, with all your cards combined.</li>
+              <li>December payments are not there yet. In each card app → usage history, set 1 Jan – 31 Dec and add the totals up.</li>
+              <li>Enter credit card / debit and cash receipts / traditional markets and transit / books, shows and sports in <b>separate fields</b> — the deduction rates are 15%, 30% and 40%.</li>
+              <li>Insurance, apartment maintenance, phone bills, gift cards and overseas payments are <b>excluded</b> even when paid by card — that is why the card app total looks bigger.</li>
+            </ol>
+          </details>
+        </fieldset>
 
-      <fieldset>
-        <div class="legend"><span class="step">04</span> Pension accounts <span class="legend-sub">deposits by Dec 31</span></div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="pensionSavings">Pension savings <span class="hint">cap 6,000,000</span></label>
-            <div class="input-wrap"><input id="pensionSavings" type="text" inputmode="numeric" value="2,400,000" data-money><span class="unit">KRW</span></div>
+        <fieldset id="sec-pension">
+          <div class="legend"><span class="step">04</span> Pension accounts <span class="legend-sub">deposits by Dec 31</span></div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="pensionSavings">Pension savings <span class="hint">cap 6,000,000</span></label>
+              <div class="input-wrap"><input id="pensionSavings" type="text" inputmode="numeric" value="2,400,000" data-money><span class="unit">KRW</span></div>
+            </div>
+            <div class="field">
+              <label for="pensionIrp">IRP / DC extra <span class="hint">combined cap 9,000,000</span></label>
+              <div class="input-wrap"><input id="pensionIrp" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
+            </div>
+          </div>
+          <details class="where">
+            <summary>Where do I find my pension deposits?</summary>
+            <ol>
+              <li>Open your <b>bank or broker app</b> → pension savings or IRP account → transaction history, and total the “personal contributions” from 1 Jan to 31 Dec.</li>
+              <li>Leave out what your employer paid into a DC or IRP plan — enter only <b>what you added yourself</b>.</li>
+              <li>Your <b>pension contribution certificate</b> (납입증명서) — from last year’s settlement or issued in January — shows the same figure.</li>
+              <li>No account yet? Open one in a bank or broker app <b>without visiting a branch</b>; it takes about 10 minutes. Up to 6,000,000 KRW in pension savings, 9,000,000 with an IRP.</li>
+            </ol>
+            <p class="w-tip">If the transfer arrives but is <b>not processed as a contribution</b>, it misses the credit. After transferring, check in the app that this year’s contribution amount went up.</p>
+          </details>
+        </fieldset>
+
+        <fieldset id="sec-give">
+          <div class="legend"><span class="step">05</span> Donations · medical</div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="donation">Donations</label>
+              <div class="input-wrap"><input id="donation" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
+            </div>
+            <div class="field">
+              <label for="hometown">Hometown love donation</label>
+              <div class="input-wrap"><input id="hometown" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
+            </div>
           </div>
           <div class="field">
-            <label for="pensionIrp">IRP / DC extra <span class="hint">combined cap 9,000,000</span></label>
-            <div class="input-wrap"><input id="pensionIrp" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
+            <label for="medical">Medical spending <span class="hint">own + dependents, net of insurance payouts</span></label>
+            <div class="input-wrap"><input id="medical" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
           </div>
+          <details class="where">
+            <summary>Where do I find donations and medical costs?</summary>
+            <ol>
+              <li>Most donations appear automatically in Hometax’s year-end settlement service (연말정산간소화). If one is missing, submit the receipt from the organisation to your employer.</li>
+              <li>Hometown-love donations (고향사랑기부금) are recorded automatically when you donate at <a href="https://www.ilovegohyang.go.kr" target="_blank" rel="noopener">ilovegohyang.go.kr</a>; the receipt is issued on Hometax.</li>
+              <li>Medical costs are listed under 의료비 in the same service. <b>Glasses and contact lenses (500,000 KRW per person), postnatal care centres and hearing aids</b> often miss the pre-filled data, so keep those card receipts.</li>
+              <li>Subtract what your private health insurance paid back.</li>
+            </ol>
+          </details>
+        </fieldset>
+      </form>
+
+      <aside class="panel result" id="resultPanel" aria-live="polite">
+        <p class="sample-badge" id="sampleBadge">Example · 48M gross</p>
+        <p class="res-eyebrow">Tax you can still save before Dec 31</p>
+        <p class="res-amount" id="totalSaving">0<span>KRW</span></p>
+        <p class="res-sub" id="statusMsg"></p>
+
+        <div class="res-rows">
+          <div class="res-row"><span>Final tax if all claimed <span class="hint">national tax</span></span><b id="estTax">—</b></div>
+          <div class="res-row"><span>Credit headroom</span><b id="creditRoom">—</b></div>
+          <div class="res-row"><span>Pension room left</span><b id="pensionRoom">—</b></div>
+          <div class="res-row"><span>Card 25% threshold</span><b id="cardGap">—</b></div>
         </div>
-        <details class="where">
-          <summary>Where do I find my pension deposits?</summary>
-          <ol>
-            <li>Open your <b>bank or broker app</b> → pension savings or IRP account → transaction history, and total the “personal contributions” from 1 Jan to 31 Dec.</li>
-            <li>Leave out what your employer paid into a DC or IRP plan — enter only <b>what you added yourself</b>.</li>
-            <li>Your <b>pension contribution certificate</b> (납입증명서) — from last year’s settlement or issued in January — shows the same figure.</li>
-            <li>No account yet? Open one in a bank or broker app <b>without visiting a branch</b>; it takes about 10 minutes. Up to 6,000,000 KRW in pension savings, 9,000,000 with an IRP.</li>
-          </ol>
-          <p class="w-tip">If the transfer arrives but is <b>not processed as a contribution</b>, it misses the credit. After transferring, check in the app that this year’s contribution amount went up.</p>
-        </details>
-      </fieldset>
 
-      <fieldset>
-        <div class="legend"><span class="step">05</span> Donations · medical</div>
-        <div class="field-grid">
-          <div class="field">
-            <label for="donation">Donations</label>
-            <div class="input-wrap"><input id="donation" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
-          </div>
-          <div class="field">
-            <label for="hometown">Hometown love donation</label>
-            <div class="input-wrap"><input id="hometown" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
-          </div>
+        <div class="res-actions">
+          <button type="button" class="btn primary block" id="btnShare">Copy result link</button>
+          <button type="button" class="btn ghost block" id="btnPrint">Print · save PDF</button>
         </div>
-        <div class="field">
-          <label for="medical">Medical spending <span class="hint">own + dependents, net of insurance payouts</span></label>
-          <div class="input-wrap"><input id="medical" type="text" inputmode="numeric" value="0" data-money><span class="unit">KRW</span></div>
-        </div>
-        <details class="where">
-          <summary>Where do I find donations and medical costs?</summary>
-          <ol>
-            <li>Most donations appear automatically in Hometax’s year-end settlement service (연말정산간소화). If one is missing, submit the receipt from the organisation to your employer.</li>
-            <li>Hometown-love donations (고향사랑기부금) are recorded automatically when you donate at <a href="https://www.ilovegohyang.go.kr" target="_blank" rel="noopener">ilovegohyang.go.kr</a>; the receipt is issued on Hometax.</li>
-            <li>Medical costs are listed under 의료비 in the same service. <b>Glasses and contact lenses (500,000 KRW per person), postnatal care centres and hearing aids</b> often miss the pre-filled data, so keep those card receipts.</li>
-            <li>Subtract what your private health insurance paid back.</li>
-          </ol>
-        </details>
-      </fieldset>
-    </form>
-
-    <aside class="panel result" id="resultPanel" aria-live="polite">
-      <p class="res-eyebrow">Tax you can still save before Dec 31</p>
-      <p class="res-amount" id="totalSaving">0<span>KRW</span></p>
-      <p class="res-sub" id="statusMsg"></p>
-
-      <div class="res-rows">
-        <div class="res-row"><span>Final tax if all claimed <span class="hint">national tax</span></span><b id="estTax">—</b></div>
-        <div class="res-row"><span>Credit headroom</span><b id="creditRoom">—</b></div>
-        <div class="res-row"><span>Pension room left</span><b id="pensionRoom">—</b></div>
-        <div class="res-row"><span>Card 25% threshold</span><b id="cardGap">—</b></div>
-      </div>
-
-      <div class="res-actions">
-        <button type="button" class="btn primary block" id="btnShare">Copy result link</button>
-        <button type="button" class="btn ghost block" id="btnPrint">Print · save PDF</button>
-      </div>
-      <p class="micro tight">Estimates only. Your employer's settlement and Hometax may differ. Pension 4.75% and health/employment insurance 4.97% are applied flat to gross pay as a simplifying assumption; the final-tax figure is national tax, while the saving figures include the 10% local tax. <b>The 130,000 KRW standard credit cannot be combined with the health-insurance deduction or with the rent, medical and Income-Tax-Act donation credits (§59-4⑨), so only the better side is used — where the standard credit wins, the health-insurance deduction counts as zero.</b> Hometown donations (Special Tax Treatment Control Act §58), pension, child and earned-income credits are separate rules and are always included. Protection insurance, education and housing-loan deductions are not modelled: there is no input for them, and including them would lower the tax further.</p>
-    </aside>
+        <p class="micro tight">Estimates only. Your employer's settlement and Hometax may differ. Pension 4.75% and health/employment insurance 4.97% are applied flat to gross pay as a simplifying assumption; the final-tax figure is national tax, while the saving figures include the 10% local tax. <b>The 130,000 KRW standard credit cannot be combined with the health-insurance deduction or with the rent, medical and Income-Tax-Act donation credits (§59-4⑨), so only the better side is used — where the standard credit wins, the health-insurance deduction counts as zero.</b> Hometown donations (Special Tax Treatment Control Act §58), pension, child and earned-income credits are separate rules and are always included. Protection insurance, education and housing-loan deductions are not modelled: there is no input for them, and including them would lower the tax further.</p>
+      </aside>
+    </div>
   </div>
 </section>
 
 <section class="actions" id="actions">
   <div class="wrap">
     <div class="section-head">
-      <h2>What to do, in order of money</h2>
-      <p>Biggest amount first. Open <b>“Basis &amp; how to”</b> on any item for the 1-2-3 steps to do today.</p>
+      <div>
+        <p class="calc-eyebrow">Act</p>
+        <h2>What to do, in order of money</h2>
+        <p>Biggest amount first. Open <b>“Basis &amp; how to”</b> on any item for the 1-2-3 steps to do today.</p>
+      </div>
     </div>
     <div class="action-list" id="actionList"></div>
   </div>
@@ -366,8 +427,11 @@
 <section class="chart-section">
   <div class="wrap">
     <div class="section-head">
-      <h2>Where the saving comes from</h2>
-      <p>Actual tax reduction, including the 10% local income tax.</p>
+      <div>
+        <p class="calc-eyebrow">Breakdown</p>
+        <h2>Where the saving comes from</h2>
+        <p>Actual tax reduction, including the 10% local income tax.</p>
+      </div>
     </div>
     <div class="bars" id="barList"></div>
   </div>
@@ -376,8 +440,11 @@
 <section class="calendar" id="calendar">
   <div class="wrap">
     <div class="section-head">
-      <h2>Deadlines for tax year 2026</h2>
-      <p>Only the ones that cannot be undone.</p>
+      <div>
+        <p class="calc-eyebrow">Cut-offs</p>
+        <h2>Deadlines for tax year 2026</h2>
+        <p>Only the ones that cannot be undone.</p>
+      </div>
     </div>
     <ol class="timeline">
       <li class="tl-item">
@@ -402,7 +469,7 @@
 
 <section class="faq" id="faq">
   <div class="wrap narrow">
-    <div class="section-head"><h2>Questions</h2></div>
+    <div class="section-head"><div><p class="calc-eyebrow">Questions</p><h2>Questions</h2></div></div>
     <details open>
       <summary>Does a lump sum in December count the same as monthly payments?</summary>
       <p>Yes. The credit is based on money <b>actually deposited between Jan 1 and Dec 31</b>. A single deposit in December counts the same, but banks and brokers have cut-off times near year-end — leave a few days.</p>
@@ -435,8 +502,9 @@
       <li>Income Tax Act §59-3 (pension credit), §59-2 (child credit), §59-4 (special credits)</li>
       <li>Special Tax Treatment Control Act §126-2 (card deduction), §95-2 (rent credit), §58 (hometown donations)</li>
       <li>2026 changes: child credit from age 9 (born 2017 excluded), card base limit 3.5M/4.0M with children, rent credit for spouses living apart</li>
+      <li>2026 draft amendments (passed 2 Dec, not yet promulgated) apply to 2027 and later, so they are not used here.</li>
     </ul>
-    <p class="disclaimer"><b>Disclaimer and privacy</b><br>This calculator gives estimates based on 2026 tax-year rules. Your final tax and your filed year-end settlement follow the National Tax Service Hometax system and your employer's settlement. It is not tax advice: for your own situation, check with the National Tax Service (126) or a tax professional.<br>What you type is used only inside your browser and is never sent to or stored on a server. There is no sign-up, login, cookie or analytics tool.</p>
+    <p class="disclaimer"><b>Disclaimer and privacy</b>This calculator gives estimates based on 2026 tax-year rules. Your final tax and your filed year-end settlement follow the National Tax Service Hometax system and your employer's settlement. It is not tax advice: for your own situation, check with the National Tax Service (126) or a tax professional.<br>What you type is used only inside your browser and is never sent to or stored on a server. There is no sign-up, login, cookie or analytics tool.</p>
   </div>
 </section>
 </main>
@@ -445,8 +513,8 @@
   <div class="wrap foot-inner">
     <div class="foot-head">
       <a class="labs" href="https://pickteller.com" target="_blank" rel="noopener">
-        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#ffffff" fill-opacity=".06"/>
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#ffffff" fill-opacity=".07"/>
           <path d="M10 22V10h7.2a4 4 0 0 1 0 8H13" fill="none" stroke="#F2C879" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span><b>Pickteller Labs</b><i>Small tools for people who work for themselves</i></span>
@@ -454,7 +522,7 @@
       <p class="foot-legal"><b>TaxClock</b> — money that disappears on December 31, calculated. Tax year 2026 · verified 2026-12-15 · <a href="#" class="js-contact" rel="nofollow">Report an error</a></p>
     </div>
     <nav class="pf-family" aria-label="Free Pickteller tools">
-      <a class="pf-tool is-here" href="https://tax.pickteller.com/" aria-current="page">
+      <a class="pf-tool is-here" href="./" aria-current="page">
         <span class="pf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.4V12l3.4 2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
         <span class="pf-txt"><b>TaxClock</b><i>Korean year-end tax refund</i></span>
       </a>
@@ -483,7 +551,7 @@
 </footer>
 <noscript><div class="noscript">This calculator needs JavaScript. Please turn it on in your browser.</div></noscript>
 <script src="../assets/vendor/pdf.min.js"></script>
-<script src="../assets/app.js?v=20261215c"></script>
+<script src="../assets/app.js?v=20261215d"></script>
 <script>
 // Operator contact is filled in by script so automated address harvesters cannot read it from the HTML.
 document.querySelectorAll('.js-contact').forEach(function (a) {
