@@ -19,7 +19,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="alternate" hreflang="en" href="https://tax.pickteller.com/en/">
 <link rel="alternate" hreflang="ko" href="../">
-<link rel="stylesheet" href="../assets/styles.css?v=20261215p">
+<link rel="stylesheet" href="../assets/styles.css?v=20261215q">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -581,6 +581,40 @@ small,.micro,.cap,.caption{font-size:max(12px,.86em)}
 document.querySelectorAll('.js-contact').forEach(function (a) {
   a.href = 'mailto:' + 'hjj33776' + '@' + 'gmail' + '.com';
 });
+</script>
+
+<script id="pf-stack">
+/* 넓은 표를 좁은 화면에서 카드형으로 (라벨은 thead에서 복사) */
+(function(){
+  var MQ = window.matchMedia('(max-width:600px)');
+  function label(){
+    document.querySelectorAll('table').forEach(function(t){
+      if (t.closest('.paper,[data-no-stack]')) return;
+      if (!MQ.matches){ t.classList.remove('pf-stack'); return; }
+      var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), function(th){
+        return th.textContent.trim();
+      });
+      if (heads.length < 3) return;
+      Array.prototype.forEach.call(t.querySelectorAll('tbody tr'), function(tr){
+        Array.prototype.forEach.call(tr.children, function(td, i){
+          if (td.tagName === 'TD' && heads[i] && td.getAttribute('data-label') !== heads[i])
+            td.setAttribute('data-label', heads[i]);
+        });
+      });
+      t.classList.add('pf-stack');
+      var w = t.parentElement, cn = (w && w.className) || '';
+      if (typeof cn === 'string' && /table-wrap|tblwrap/.test(cn)) w.classList.add('pf-stack-wrap');
+    });
+  }
+  var timer;
+  function soon(){ clearTimeout(timer); timer = setTimeout(label, 100); }
+  document.addEventListener('DOMContentLoaded', soon);
+  window.addEventListener('load', soon);
+  if (window.MutationObserver)
+    new MutationObserver(function(m){ for (var i=0;i<m.length;i++){ if (m[i].addedNodes.length){ soon(); return; } } })
+      .observe(document.documentElement, {childList:true, subtree:true});
+  if (MQ.addEventListener) MQ.addEventListener('change', soon);
+})();
 </script>
 </body>
 </html>
