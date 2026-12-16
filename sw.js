@@ -1,9 +1,9 @@
-const CACHE_NAME = 'taxclock-v20261215c';
+const CACHE_NAME = 'taxclock-v20261216v14';
 const ASSETS = [
   './',
   './index.html',
-  './assets/styles.css?v=20261215c',
-  './assets/app.js?v=20261215c',
+  './assets/styles.css?v=20261216v14',
+  './assets/app.js?v=20261215d',
   './assets/vendor/pdf.min.js',
   './assets/vendor/pdf.worker.min.js',
   './assets/icon-192.png',
