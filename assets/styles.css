@@ -611,8 +611,10 @@ fieldset{border:0;border-top:1px solid var(--line);margin:24px 0 0;padding:20px 
     align-items:flex-start!important;gap:3px!important;flex-wrap:nowrap!important}
 }
 @media (min-width:600px){.pf-family{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1000px){.pf-family{grid-template-columns:repeat(10,minmax(0,1fr))}
-  .pf-family .pf-txt i{font-size:9px;letter-spacing:.024em}}
+@media (min-width:1000px){.pf-family{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  .pf-family .pf-txt i{font-size:8.6px;letter-spacing:.02em}}
+@media (min-width:1240px){.pf-family{grid-template-columns:repeat(11,minmax(0,1fr));gap:7px}
+  .pf-family .pf-tool{padding-left:6px;padding-right:6px}}
 @media (max-width:520px){
   .pf-tool{padding:11px 10px;gap:8px}
   .pf-mark svg{width:26px;height:26px}
