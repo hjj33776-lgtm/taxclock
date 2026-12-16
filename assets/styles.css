@@ -564,7 +564,7 @@ fieldset{border:0;border-top:1px solid var(--line);margin:24px 0 0;padding:20px 
 }
 
 @supports (display:grid){
-  .pf-family>.pf-tool:last-child:nth-child(odd){grid-column:1/-1}
+  .pf-family>.pf-tool:last-child:nth-child(odd){grid-column:1/-1!important}
   .pf-family>.pf-tool:last-child:nth-child(odd) .pf-txt{flex-direction:row;align-items:center;gap:9px;flex-wrap:wrap}
 }
 
@@ -611,12 +611,15 @@ fieldset{border:0;border-top:1px solid var(--line);margin:24px 0 0;padding:20px 
     align-items:flex-start!important;gap:3px!important;flex-wrap:nowrap!important}
 }
 @media (min-width:600px){.pf-family{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1000px){.pf-family{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media (min-width:1000px){.pf-family{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
   .pf-family .pf-txt i{font-size:8.6px;letter-spacing:.02em}}
-@media (min-width:1240px){.pf-family{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
-  .pf-family .pf-tool{padding-left:4px;padding-right:4px}
-  .pf-family .pf-txt i{font-size:8.2px;letter-spacing:.012em}
-  .pf-family .pf-txt b{font-size:11.8px}}
+@media (min-width:1240px){.pf-family{grid-template-columns:repeat(13,minmax(0,1fr));gap:5px}
+  .pf-family .pf-tool{padding-left:3px;padding-right:3px}
+  .pf-family .pf-txt i{font-size:7.8px;letter-spacing:.004em}
+  .pf-family .pf-txt b{font-size:11.2px}}
+/* 13칩: 좁은 화면에서 마지막 한 칩이 빈 반쪽으로 남지 않도록 한 줄을 채운다 */
+@media (max-width:999px){.pf-family>.pf-tool:last-child:nth-child(odd){grid-column:1/-1!important}}
+
 @media (max-width:520px){
   .pf-tool{padding:11px 10px;gap:8px}
   .pf-mark svg{width:26px;height:26px}
