@@ -606,7 +606,7 @@ fieldset{border:0;border-top:1px solid var(--line);margin:24px 0 0;padding:20px 
 .pf-txt i{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   font-size:9.4px;letter-spacing:.055em;text-transform:uppercase;opacity:.82}
 @supports (display:grid){
-  .pf-family>.pf-tool:last-child:nth-child(odd){grid-column:auto!important}
+  .pf-family>.pf-tool:last-child:nth-child(odd){grid-column:1/-1!important;justify-content:center!important;align-items:center!important}
   .pf-family>.pf-tool:last-child:nth-child(odd) .pf-txt{flex-direction:column!important;
     align-items:flex-start!important;gap:3px!important;flex-wrap:nowrap!important}
 }
@@ -617,7 +617,7 @@ fieldset{border:0;border-top:1px solid var(--line);margin:24px 0 0;padding:20px 
   .pf-family .pf-tool{padding-left:6px;padding-right:6px}
   .pf-family .pf-txt i{font-size:8px;letter-spacing:0}
   .pf-family .pf-txt b{font-size:11.4px}}
-/* 18칩: 2·3·6·9열이라 모든 폭에서 마지막 줄이 정확히 나뉜다 */
+/* 19칩: 18개 도구는 2·3·6·9열에 꽉 차고, 마지막 허브 칩은 한 줄 전체를 채운다 */
 
 @media (max-width:520px){
   .pf-tool{padding:11px 10px;gap:8px}

@@ -2,7 +2,7 @@ const CACHE_NAME = 'taxclock-v20261218v15';
 const ASSETS = [
   './',
   './index.html',
-  './assets/styles.css?v=20261220v18',
+  './assets/styles.css?v=20261220v19',
   './assets/app.js?v=20261215d',
   './assets/vendor/pdf.min.js',
   './assets/vendor/pdf.worker.min.js',
